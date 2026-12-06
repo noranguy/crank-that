@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b1m2qrnupv5hh"
+path="res://.godot/imported/Frog Sound Effect.mp3-6241cb17ea2c011558f23e9e4b82e6e2.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Frog Sound Effect.mp3"
+dest_files=["res://.godot/imported/Frog Sound Effect.mp3-6241cb17ea2c011558f23e9e4b82e6e2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

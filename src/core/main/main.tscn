@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://labuxfhliygv"]
+
+[ext_resource type="Script" uid="uid://2uu23mornhxc" path="res://src/core/autoload/dungeon-creation.gd" id="1_6t2ow"]
+
+[node name="Main" type="Node2D" unique_id=476607068]
+
+[node name="DungeonCreation" type="Node2D" parent="." unique_id=1870982836]
+script = ExtResource("1_6t2ow")
+_dimensions = Vector2i(7, 5)
+_crit_path_length = 10
