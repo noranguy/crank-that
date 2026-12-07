@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://pmu3ogartomq"]
+
+[ext_resource type="Script" uid="uid://2uu23mornhxc" path="res://src/gameplay/dungeon/dungeon.gd" id="1_6a320"]
+[ext_resource type="TileSet" uid="uid://da7qw6ypco3si" path="res://assets/tilesets/dungeon.tres" id="2_6a320"]
+
+[node name="Dungeon" type="Node2D" unique_id=1914196844]
+script = ExtResource("1_6a320")
+
+[node name="Floor" type="TileMapLayer" parent="." unique_id=974113004]
+tile_set = ExtResource("2_6a320")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=616984325]
+tile_set = ExtResource("2_6a320")
