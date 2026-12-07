@@ -14,6 +14,7 @@ const GAP := Vector2i(4,3)
 const CORRIDOR_WIDTH = 3
 const WALL_THICKNESS = 3
 
+const FLOOR_TILE := Vector2i(6, 3)
 var floor_cells : Dictionary = {}
 var wall_cells : Dictionary = {}
 
@@ -79,7 +80,7 @@ func _generate_path(from: Vector2i, l : int, marker : String) -> bool:
 				_disconnect_rooms(current,next)
 				dungeon[next.x][next.y] = 0
 		# changing directions, reversing x and y and using negative
-		dir = Vector2(dir.y, -dir.x)
+		dir = Vector2i(dir.y, -dir.x)
 	return false
 func _generate_branches() -> void:
 	var branches_created : int  = 0
@@ -106,6 +107,7 @@ func _build_tile_grid() -> void:
 			for other : Vector2i in connections.get(room, []):
 				if other.x > x or other.y > y:
 					_carve_corridor(room, other, stride)
+
 
 func _carve_corridor(a: Vector2i, b: Vector2i, stride: Vector2i) -> void:
 	var half = CORRIDOR_WIDTH / 2
@@ -137,8 +139,12 @@ func _build_walls() -> void:
 func _draw_dungeon() -> void:
 	floor_layer.clear()
 	wall_layer.clear()
-	# terrain_set 0, terrain 0 = floor, terrain 1 = wall
-	floor_layer.set_cells_terrain_connect(floor_cells.keys(), 0, 0)
+
+	var ts := floor_layer.tile_set
+	var source_id := ts.get_source_id(0)   # first atlas source in the TileSet
+
+	for cell : Vector2i in floor_cells.keys():
+		floor_layer.set_cell(cell, source_id, FLOOR_TILE)
 	wall_layer.set_cells_terrain_connect(wall_cells.keys(), 0, 1)
 func _print_dungeon() -> void:
 	var dungeon_as_string : String = ""
@@ -150,3 +156,7 @@ func _print_dungeon() -> void:
 				dungeon_as_string += "   "
 		dungeon_as_string += '\n'
 	print(dungeon_as_string)
+func get_start_position() -> Vector2:
+	var stride := ROOM_SIZE + GAP
+	var center_cell := _start * stride + ROOM_SIZE / 2
+	return floor_layer.to_global(floor_layer.map_to_local(center_cell))
