@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b0w7s0kqx32kp"]
+
+[ext_resource type="Script" uid="uid://dig7cxe30nme" path="res://src/ui/health/health.gd" id="1_44u3c"]
+[ext_resource type="Texture2D" uid="uid://c8rxh58yggs1q" path="res://assets/ui/health/0.png" id="1_fookc"]
+[ext_resource type="Texture2D" uid="uid://dl2tsnryf6t0g" path="res://assets/ui/health/background.png" id="13_ewwnl"]
+
+[node name="Health" type="CanvasLayer" unique_id=1082755040]
+script = ExtResource("1_44u3c")
+
+[node name="Tics" type="Sprite2D" parent="." unique_id=8435952]
+z_index = 1
+texture = ExtResource("1_fookc")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=221483789]
+texture_filter = 1
+texture = ExtResource("13_ewwnl")

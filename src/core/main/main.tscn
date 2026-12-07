@@ -1,10 +1,20 @@
 [gd_scene format=3 uid="uid://labuxfhliygv"]
 
-[ext_resource type="Script" uid="uid://2uu23mornhxc" path="res://src/core/autoload/dungeon-creation.gd" id="1_6t2ow"]
+[ext_resource type="Script" uid="uid://2d2rboy5eqpy" path="res://src/core/main/main.gd" id="1_5fl30"]
+[ext_resource type="PackedScene" uid="uid://ci5se2ff7f3gw" path="res://src/gameplay/player/Player.tscn" id="2_tif62"]
+[ext_resource type="PackedScene" uid="uid://b0w7s0kqx32kp" path="res://src/ui/health/health.tscn" id="3_5fl30"]
+[ext_resource type="PackedScene" uid="uid://pmu3ogartomq" path="res://src/gameplay/dungeon/Dungeon.tscn" id="4_5fl30"]
 
 [node name="Main" type="Node2D" unique_id=476607068]
+script = ExtResource("1_5fl30")
 
-[node name="DungeonCreation" type="Node2D" parent="." unique_id=1870982836]
-script = ExtResource("1_6t2ow")
-_dimensions = Vector2i(7, 5)
-_crit_path_length = 10
+[node name="Player" parent="." unique_id=1819890452 instance=ExtResource("2_tif62")]
+z_index = 10
+position = Vector2(160, 90)
+
+[node name="Health" parent="." unique_id=1082755040 instance=ExtResource("3_5fl30")]
+offset = Vector2(18.895, 160.135)
+scale = Vector2(2, 2)
+transform = Transform2D(2, 0, 0, 2, 18.895, 160.135)
+
+[node name="Dungeon" parent="." unique_id=1914196844 instance=ExtResource("4_5fl30")]
