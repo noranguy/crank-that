@@ -1,16 +1,25 @@
 extends Node2D
 
+enum RoomType { START, COMBAT, INTERACT, BOSS }
+
 @export var _dimensions : Vector2i = Vector2i(5,5)
-@export var _start : Vector2i = Vector2i(-1,0) # random x by default 
+@export var _start : Vector2i = Vector2i(-1,4) # random x by default 
 @export var _crit_path_length : int = 7
 @export var _branches : int = 3
-@export var _branch_length : Vector2i = Vector2i(1,4)
+@export var _branch_length : Vector2i = Vector2i(1,3)
+@export_range(0.0, 1.0) var _combat_branch_chance : float = 0.25 # chance a branch is a fight room instead
 
 @onready var floor_layer : TileMapLayer = $Floor
 @onready var wall_layer : TileMapLayer = $Walls
 
-const ROOM_SIZE := Vector2i(9,7)
-const GAP := Vector2i(4,3)
+# Each type picks a random size from its list.
+const ROOM_SIZES := {
+	RoomType.START: [Vector2i(11, 9)],
+	RoomType.COMBAT: [Vector2i(17, 11), Vector2i(13, 9), Vector2i(15, 7)],
+	RoomType.INTERACT: [Vector2i(11, 7), Vector2i(7, 5)],
+	RoomType.BOSS: [Vector2i(21, 13)],
+}
+const GAP := Vector2i(7,5)
 const CORRIDOR_WIDTH = 3
 const WALL_THICKNESS = 3
 
@@ -20,18 +29,31 @@ var wall_cells : Dictionary = {}
 
 var dungeon : Array
 var _branch_candidates : Array[Vector2i]
+var _crit_end := Vector2i(-1, -1)
+var _cell : Vector2i  # size of one grid cell (largest room + GAP)
 
 var connections : Dictionary = {} # Vector2i -> Array[Vector2i]
-# Called when the node enters the scene tree for the first time.
+var room_types : Dictionary = {}  # Vector2i -> RoomType
+var room_sizes : Dictionary = {}  # Vector2i -> Vector2i
+
 func _ready() -> void:
+	_cell = _compute_cell()
 	_init_dungeon()
 	_place_entrance()
 	_generate_path(_start, _crit_path_length, "C")
 	_generate_branches()
+	_assign_rooms()
 	_print_dungeon()
 	_build_tile_grid()
 	_build_walls()
 	_draw_dungeon()
+
+func _compute_cell() -> Vector2i:
+	var m := Vector2i.ZERO
+	for t in ROOM_SIZES:
+		for s : Vector2i in ROOM_SIZES[t]:
+			m = Vector2i(maxi(m.x, s.x), maxi(m.y, s.y))
+	return m + GAP # stride
 
 func _connect_rooms(a: Vector2i, b:Vector2i) -> void:
 	if not connections.has(a): connections[a] = []
@@ -49,9 +71,11 @@ func _init_dungeon() -> void:
 			dungeon[x].append(0)
 func _place_entrance() -> void:
 	if _start.x < 0 or _start.x >= _dimensions.x:
+		print("random x")
 		_start.x = randi_range(0, _dimensions.x-1)
 	if _start.y < 0 or _start.y >= _dimensions.y:
 		_start.y = randi_range(0, _dimensions.y-1)
+		print("random y")
 	dungeon[_start.x][_start.y] = "S"
 func _generate_path(from: Vector2i, l : int, marker : String) -> bool:
 	if l == 0: 
@@ -70,6 +94,8 @@ func _generate_path(from: Vector2i, l : int, marker : String) -> bool:
 		not dungeon[next.x][next.y]):
 			_connect_rooms(current,next)
 			dungeon[next.x][next.y] = marker
+			if l == 1 and marker == "C":
+				_crit_end = next # end of the critical path -> boss room
 			if(l >1): # last room in not a branch
 				_branch_candidates.append(next)
 			if _generate_path(next, l-1, marker):
@@ -91,37 +117,65 @@ func _generate_branches() -> void:
 			branches_created += 1
 		else:
 			_branch_candidates.erase(candidate)
-func _build_tile_grid() -> void:
-	floor_cells.clear()
-	wall_cells.clear()
-	var stride := ROOM_SIZE + GAP
+
+# Decide what each room is and how big it is.
+func _assign_rooms() -> void:
+	room_types.clear()
+	room_sizes.clear()
+	# Decide per-branch whether it is a combat branch, so a whole branch shares a type.
+	var combat_branch : Dictionary = {}
+	for b in range(1, _branches + 1):
+		combat_branch[str(b)] = randf() < _combat_branch_chance
 	for x in _dimensions.x:
 		for y in _dimensions.y:
 			if not dungeon[x][y]:
 				continue
 			var room := Vector2i(x, y)
-			var origin := room * stride
-			for rx in ROOM_SIZE.x:
-				for ry in ROOM_SIZE.y:
-					floor_cells[origin + Vector2i(rx, ry)] = true
-			for other : Vector2i in connections.get(room, []):
-				if other.x > x or other.y > y:
-					_carve_corridor(room, other, stride)
+			var marker := str(dungeon[x][y])
+			var t : RoomType
+			if marker == "S":
+				t = RoomType.START
+			elif marker == "C":
+				t = RoomType.BOSS if room == _crit_end else RoomType.COMBAT
+			else: # branch rooms
+				t = RoomType.COMBAT if combat_branch.get(marker, false) else RoomType.INTERACT
+			room_types[room] = t
+			var options : Array = ROOM_SIZES[t]
+			room_sizes[room] = options[randi() % options.size()]
 
+func _room_center(room: Vector2i) -> Vector2i:
+	return room * _cell + _cell / 2
 
-func _carve_corridor(a: Vector2i, b: Vector2i, stride: Vector2i) -> void:
-	var half = CORRIDOR_WIDTH / 2
-	var origin := a * stride
-	if b.x > a.x:  # horizontal
-		var cy := origin.y + ROOM_SIZE.y / 2
-		for tx in range(origin.x + ROOM_SIZE.x, b.x * stride.x):
-			for ty in range(cy - half, cy + half + 1):
-				floor_cells[Vector2i(tx, ty)] = true
-	else:          # vertical
-		var cx := origin.x + ROOM_SIZE.x / 2
-		for ty in range(origin.y + ROOM_SIZE.y, b.y * stride.y):
-			for tx in range(cx - half, cx + half + 1):
-				floor_cells[Vector2i(tx, ty)] = true
+# Tile-space rectangle of a room's floor.
+func get_room_rect(room: Vector2i) -> Rect2i:
+	var size : Vector2i = room_sizes[room]
+	return Rect2i(_room_center(room) - size / 2, size)
+
+func _build_tile_grid() -> void:
+	floor_cells.clear()
+	wall_cells.clear()
+	for room : Vector2i in room_types.keys():
+		var rect := get_room_rect(room)
+		for rx in rect.size.x:
+			for ry in rect.size.y:
+				floor_cells[rect.position + Vector2i(rx, ry)] = true
+		for other : Vector2i in connections.get(room, []):
+			if other.x > room.x or other.y > room.y: # carve each corridor once
+				_carve_corridor(room, other)
+
+# Corridor runs center-to-center, so it works for any combination of room sizes.
+func _carve_corridor(a: Vector2i, b: Vector2i) -> void:
+	var half := CORRIDOR_WIDTH / 2
+	var ca := _room_center(a)
+	var cb := _room_center(b)
+	var x0 := mini(ca.x, cb.x) - half
+	var x1 := maxi(ca.x, cb.x) + half
+	var y0 := mini(ca.y, cb.y) - half
+	var y1 := maxi(ca.y, cb.y) + half
+	for tx in range(x0, x1 + 1):
+		for ty in range(y0, y1 + 1):
+			floor_cells[Vector2i(tx, ty)] = true
+
 func _build_walls() -> void:
 	var frontier : Array = floor_cells.keys()
 	var known = floor_cells.duplicate()
@@ -147,16 +201,32 @@ func _draw_dungeon() -> void:
 		floor_layer.set_cell(cell, source_id, FLOOR_TILE)
 	wall_layer.set_cells_terrain_connect(wall_cells.keys(), 0, 1)
 func _print_dungeon() -> void:
+	var letters := {
+		RoomType.START: "S", RoomType.COMBAT: "F",
+		RoomType.INTERACT: "I", RoomType.BOSS: "B",
+	}
 	var dungeon_as_string : String = ""
 	for y in range(_dimensions.y -1, -1, -1):
 		for x in _dimensions.x:
-			if dungeon[x][y]:
-				dungeon_as_string += "[" + str(dungeon[x][y]) + "]"
+			var room := Vector2i(x, y)
+			if room_types.has(room):
+				dungeon_as_string += "[" + letters[room_types[room]] + "]"
 			else:
 				dungeon_as_string += "   "
 		dungeon_as_string += '\n'
 	print(dungeon_as_string)
+
+# --- Helpers for spawning content --------------------------------------------
+
+func get_rooms_of_type(t: RoomType) -> Array[Vector2i]:
+	var result : Array[Vector2i] = []
+	for room : Vector2i in room_types:
+		if room_types[room] == t:
+			result.append(room)
+	return result
+
+func get_room_world_center(room: Vector2i) -> Vector2:
+	return floor_layer.to_global(floor_layer.map_to_local(_room_center(room)))
+
 func get_start_position() -> Vector2:
-	var stride := ROOM_SIZE + GAP
-	var center_cell := _start * stride + ROOM_SIZE / 2
-	return floor_layer.to_global(floor_layer.map_to_local(center_cell))
+	return get_room_world_center(_start)
