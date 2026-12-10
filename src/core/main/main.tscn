@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cbg6ll2lbl5b6" path="res://src/gameplay/entities/enemies/sword/Sword.tscn" id="5_yfg2f"]
 [ext_resource type="Script" uid="uid://c2insgnjctigt" path="res://src/core/autoload/enemy_spawner.gd" id="6_ijhwt"]
 [ext_resource type="Script" uid="uid://d3ngy77o3evud" path="res://src/core/autoload/player_room.gd" id="7_hnitr"]
+[ext_resource type="Script" uid="uid://cwv0qdw5o4ur2" path="res://src/core/autoload/camera.gd" id="8_ahfbv"]
 
 [node name="Main" type="Node2D" unique_id=476607068]
 script = ExtResource("1_5fl30")
@@ -32,3 +33,9 @@ player_room = NodePath("../PlayerRoom")
 [node name="PlayerRoom" type="Node" parent="." unique_id=1320470089 node_paths=PackedStringArray("dungeon")]
 script = ExtResource("7_hnitr")
 dungeon = NodePath("../Dungeon")
+
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=1201246343 node_paths=PackedStringArray("dungeon", "player_room")]
+script = ExtResource("8_ahfbv")
+dungeon = NodePath("../Dungeon")
+player_room = NodePath("../PlayerRoom")
+speed = null

@@ -16,11 +16,11 @@ enum RoomType { START, COMBAT, INTERACT, BOSS }
 # Each type picks a random size from its list.
 const ROOM_SIZES := {
 	RoomType.START: [Vector2i(11, 9)],
-	RoomType.COMBAT: [Vector2i(17, 11), Vector2i(13, 9), Vector2i(15, 7)],
-	RoomType.INTERACT: [Vector2i(11, 7), Vector2i(7, 5)],
+	RoomType.COMBAT: [Vector2i(21, 13), Vector2i(17, 11), Vector2i(19, 11)],
+	RoomType.INTERACT: [Vector2i(11, 9), Vector2i(13, 11)],
 	RoomType.BOSS: [Vector2i(21, 13)],
 }
-const GAP := Vector2i(7,5)
+const GAP := Vector2i(3,3)
 const CORRIDOR_WIDTH = 3
 const WALL_THICKNESS = 3
 const NO_ROOM := Vector2i(-1, -1)
@@ -50,27 +50,30 @@ func _ready() -> void:
 	_build_walls()
 	_draw_dungeon()
 
+# largest room size + GAP, gives tile stride between grid cells
 func _compute_cell() -> Vector2i:
 	var m := Vector2i.ZERO
 	for t in ROOM_SIZES:
 		for s : Vector2i in ROOM_SIZES[t]:
 			m = Vector2i(maxi(m.x, s.x), maxi(m.y, s.y))
 	return m + GAP # stride
-
+# two way connection between two neighboring rooms
 func _connect_rooms(a: Vector2i, b:Vector2i) -> void:
 	if not connections.has(a): connections[a] = []
 	if not connections.has(b): connections[b] = []
 	connections[a].append(b)
 	connections[b].append(a)
+# removes
 func _disconnect_rooms(a: Vector2i, b:Vector2i) -> void:
 	connections[a].erase(b)
 	connections[b].erase(a)
+# builds empty 2D grid and stores marker
 func _init_dungeon() -> void:
-	# making 2d array to store room of dungeon
 	for x in _dimensions.x:
 		dungeon.append([])
 		for y in _dimensions.y:
 			dungeon[x].append(0)
+# placing random start cell if out of bounds, marked with S
 func _place_entrance() -> void:
 	if _start.x < 0 or _start.x >= _dimensions.x:
 		print("random x")
@@ -79,6 +82,7 @@ func _place_entrance() -> void:
 		_start.y = randi_range(0, _dimensions.y-1)
 		print("random y")
 	dungeon[_start.x][_start.y] = "S"
+# generating path to boss/ next floor of length l, backtracking if needed
 func _generate_path(from: Vector2i, l : int, marker : String) -> bool:
 	if l == 0: 
 		return true
@@ -110,6 +114,7 @@ func _generate_path(from: Vector2i, l : int, marker : String) -> bool:
 		# changing directions, reversing x and y and using negative
 		dir = Vector2i(dir.y, -dir.x)
 	return false
+# side branches off random path rooms until _branches have been made
 func _generate_branches() -> void:
 	var branches_created : int  = 0
 	var candidate : Vector2i
@@ -145,14 +150,7 @@ func _assign_rooms() -> void:
 			var options : Array = ROOM_SIZES[t]
 			room_sizes[room] = options[randi() % options.size()]
 
-func _room_center(room: Vector2i) -> Vector2i:
-	return room * _cell + _cell / 2
-
-# Tile-space rectangle of a room's floor.
-func get_room_rect(room: Vector2i) -> Rect2i:
-	var size : Vector2i = room_sizes[room]
-	return Rect2i(_room_center(room) - size / 2, size)
-
+# Fills floor cells with every room's floor and carves cooridors
 func _build_tile_grid() -> void:
 	floor_cells.clear()
 	wall_cells.clear()
@@ -217,8 +215,16 @@ func _print_dungeon() -> void:
 				dungeon_as_string += "   "
 		dungeon_as_string += '\n'
 	print(dungeon_as_string)
+# return room center in Tile Coords
+func _room_center(room: Vector2i) -> Vector2i:
+	return room * _cell + _cell / 2
 
+# Tile-space rectangle of a room's floor.
+func get_room_rect(room: Vector2i) -> Rect2i:
+	var size : Vector2i = room_sizes[room]
+	return Rect2i(_room_center(room) - size / 2, size)
 # Helpers for spawning content
+
 func get_rooms_of_type(t: RoomType) -> Array[Vector2i]:
 	var result : Array[Vector2i] = []
 	for room : Vector2i in room_types:
@@ -240,7 +246,7 @@ func get_room_global_rect(room: Vector2i) -> Rect2:
 	var tile_rect := get_room_rect(room)
 	var tile_size := Vector2(floor_layer.tile_set.tile_size)
 
-	# map_to_local gives the CENTER of a cell, offset by half
+	# map_to_local gives the center of a cell, offset by half
 	var top_left_local := floor_layer.map_to_local(tile_rect.position) - tile_size / 2.0
 	var bottom_right_local := floor_layer.map_to_local(tile_rect.end - Vector2i.ONE) + tile_size / 2.0
 
