@@ -571,7 +571,8 @@ _data = {
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sn8xv"]
 height = 42.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1819890452]
+[node name="Player" type="CharacterBody2D" unique_id=1819890452 groups=["Enemy", "Player"]]
+z_index = 1
 script = ExtResource("1_2bvh7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1337536848]

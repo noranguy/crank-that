@@ -4,9 +4,9 @@ enum RoomType { START, COMBAT, INTERACT, BOSS }
 
 @export var _dimensions : Vector2i = Vector2i(5,5)
 @export var _start : Vector2i = Vector2i(-1,4) # random x by default 
-@export var _crit_path_length : int = 7
+@export var _crit_path_length : int = 4
 @export var _branches : int = 3
-@export var _branch_length : Vector2i = Vector2i(1,3)
+@export var _branch_length : Vector2i = Vector2i(1,2)
 @export_range(0.0, 1.0) var _combat_branch_chance : float = 0.25 # chance a branch is a fight room instead
 
 @onready var floor_layer : TileMapLayer = $Floor
@@ -216,8 +216,7 @@ func _print_dungeon() -> void:
 		dungeon_as_string += '\n'
 	print(dungeon_as_string)
 
-# --- Helpers for spawning content --------------------------------------------
-
+# Helpers for spawning content
 func get_rooms_of_type(t: RoomType) -> Array[Vector2i]:
 	var result : Array[Vector2i] = []
 	for room : Vector2i in room_types:
@@ -227,6 +226,27 @@ func get_rooms_of_type(t: RoomType) -> Array[Vector2i]:
 
 func get_room_world_center(room: Vector2i) -> Vector2:
 	return floor_layer.to_global(floor_layer.map_to_local(_room_center(room)))
-
+func get_combat_room_rects() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	for c in get_rooms_of_type(RoomType.COMBAT):
+		rects.append(get_room_global_rect(c))
+	return rects
 func get_start_position() -> Vector2:
 	return get_room_world_center(_start)
+# Get random position in room global rect
+func get_room_global_rect(room: Vector2i) -> Rect2:
+	var tile_rect := get_room_rect(room)
+	var tile_size := Vector2(floor_layer.tile_set.tile_size)
+
+	# map_to_local gives the CENTER of a cell, offset by half
+	var top_left_local := floor_layer.map_to_local(tile_rect.position) - tile_size / 2.0
+	var bottom_right_local := floor_layer.map_to_local(tile_rect.end - Vector2i.ONE) + tile_size / 2.0
+
+	var top_left := floor_layer.to_global(top_left_local)
+	var bottom_right := floor_layer.to_global(bottom_right_local)
+	return Rect2(top_left, bottom_right - top_left)
+func print_combat_positions() -> void:
+
+	for c in get_rooms_of_type(RoomType.COMBAT):
+		var rect := get_room_global_rect(c)
+		print("Room %s | size: %s | global pos: %s | center: %s" % [c, room_sizes[c], rect.position, rect.get_center()])
