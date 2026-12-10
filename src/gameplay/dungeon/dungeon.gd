@@ -1,4 +1,5 @@
-extends Node2D
+class_name Dungeon
+extends Node
 
 enum RoomType { START, COMBAT, INTERACT, BOSS }
 
@@ -22,8 +23,9 @@ const ROOM_SIZES := {
 const GAP := Vector2i(7,5)
 const CORRIDOR_WIDTH = 3
 const WALL_THICKNESS = 3
-
+const NO_ROOM := Vector2i(-1, -1)
 const FLOOR_TILE := Vector2i(6, 3)
+
 var floor_cells : Dictionary = {}
 var wall_cells : Dictionary = {}
 
@@ -245,8 +247,14 @@ func get_room_global_rect(room: Vector2i) -> Rect2:
 	var top_left := floor_layer.to_global(top_left_local)
 	var bottom_right := floor_layer.to_global(bottom_right_local)
 	return Rect2(top_left, bottom_right - top_left)
+# room at global position
+func get_room_at_global(pos: Vector2) -> Vector2i:
+	var tile := floor_layer.local_to_map(floor_layer.to_local(pos))
+	var room := Vector2i(floori(tile.x / float(_cell.x)), floori(tile.y / float(_cell.y)))
+	if room_types.has(room) and get_room_rect(room).has_point(tile):
+		return room
+	return NO_ROOM
 func print_combat_positions() -> void:
-
 	for c in get_rooms_of_type(RoomType.COMBAT):
 		var rect := get_room_global_rect(c)
 		print("Room %s | size: %s | global pos: %s | center: %s" % [c, room_sizes[c], rect.position, rect.get_center()])

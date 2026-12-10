@@ -6,22 +6,29 @@
 [ext_resource type="PackedScene" uid="uid://pmu3ogartomq" path="res://src/gameplay/dungeon/Dungeon.tscn" id="4_5fl30"]
 [ext_resource type="PackedScene" uid="uid://cbg6ll2lbl5b6" path="res://src/gameplay/entities/enemies/sword/Sword.tscn" id="5_yfg2f"]
 [ext_resource type="Script" uid="uid://c2insgnjctigt" path="res://src/core/autoload/enemy_spawner.gd" id="6_ijhwt"]
+[ext_resource type="Script" uid="uid://d3ngy77o3evud" path="res://src/core/autoload/player_room.gd" id="7_hnitr"]
 
 [node name="Main" type="Node2D" unique_id=476607068]
 script = ExtResource("1_5fl30")
-
-[node name="Player" parent="." unique_id=1819890452 instance=ExtResource("2_tif62")]
-z_index = 10
-position = Vector2(160, 90)
 
 [node name="Health" parent="." unique_id=1082755040 instance=ExtResource("3_5fl30")]
 offset = Vector2(18.895, 160.135)
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 18.895, 160.135)
 
-[node name="Dungeon" parent="." unique_id=1914196844 instance=ExtResource("4_5fl30")]
+[node name="Player" parent="." unique_id=1819890452 instance=ExtResource("2_tif62")]
+z_index = 10
+position = Vector2(160, 90)
 
 [node name="Sword" parent="." unique_id=264993168 groups=["Enemy"] instance=ExtResource("5_yfg2f")]
 
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=1985118758]
+[node name="Dungeon" parent="." unique_id=1914196844 instance=ExtResource("4_5fl30")]
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=312715504 node_paths=PackedStringArray("dungeon", "player_room")]
 script = ExtResource("6_ijhwt")
+dungeon = NodePath("../Dungeon")
+player_room = NodePath("../PlayerRoom")
+
+[node name="PlayerRoom" type="Node" parent="." unique_id=1320470089 node_paths=PackedStringArray("dungeon")]
+script = ExtResource("7_hnitr")
+dungeon = NodePath("../Dungeon")
