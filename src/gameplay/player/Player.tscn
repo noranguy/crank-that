@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://ci5se2ff7f3gw"]
 
 [ext_resource type="Script" uid="uid://cf8jchttqcgro" path="res://src/gameplay/player/player.gd" id="1_2bvh7"]
-[ext_resource type="Material" uid="uid://daa381l8oof8t" path="res://assets/shaders/hitflash.tres" id="2_eqbko"]
+[ext_resource type="Shader" uid="uid://dc1d0iiimgo35" path="res://assets/shaders/hitflash.gdshader" id="2_7og37"]
 [ext_resource type="Texture2D" uid="uid://u5msdrgas60b" path="res://assets/animations/player/idle/robot_hero_idle_front_sheet_256x64.png" id="2_wa5q6"]
 [ext_resource type="Texture2D" uid="uid://x4qolryt27hy" path="res://assets/animations/player/dash/robot_hero_dash_all_sheet_512x256.png" id="3_qeda6"]
 [ext_resource type="Texture2D" uid="uid://bj78raw5w44fl" path="res://assets/animations/player/idle/robot_hero_idle_back_sheet_256x64.png" id="3_wa5q6"]
 [ext_resource type="Texture2D" uid="uid://dejeiv6bdy604" path="res://assets/animations/player/idle/robot_hero_idle_side_right_sheet_256x64.png" id="3_yfsif"]
 [ext_resource type="Texture2D" uid="uid://c75nqenl3eolw" path="res://assets/animations/player/walk/robot_hero_walk_all_sheet_512x256.png" id="5_wa5q6"]
 [ext_resource type="Shape2D" uid="uid://fouxd7l44ltr" path="res://assets/tres/player/collision.tres" id="7_eqbko"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vgqeu"]
+resource_local_to_scene = true
+shader = ExtResource("2_7og37")
+shader_parameter/hit_flash_color = Color(1, 0.42000002, 0.42000002, 1)
+shader_parameter/hit_flash_on = false
 
 [sub_resource type="Animation" id="Animation_km0ph"]
 length = 0.001
@@ -1206,13 +1212,13 @@ _data = {
 &"hitflash": SubResource("Animation_m5oiw")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1819890452 groups=["Enemy", "Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1819890452 groups=["Player"]]
 z_index = 1
 collision_mask = 6
 script = ExtResource("1_2bvh7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1337536848]
-material = ExtResource("2_eqbko")
+material = SubResource("ShaderMaterial_vgqeu")
 position = Vector2(0, 3)
 scale = Vector2(0.5, 0.5)
 
@@ -1233,5 +1239,5 @@ collision_mask = 2
 scale = Vector2(1.405, 1)
 shape = ExtResource("7_eqbko")
 
-[node name="fx" type="AnimationPlayer" parent="." unique_id=1074301712]
+[node name="FX" type="AnimationPlayer" parent="." unique_id=1074301712]
 libraries/ = SubResource("AnimationLibrary_4dtxj")

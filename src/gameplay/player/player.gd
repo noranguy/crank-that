@@ -5,13 +5,13 @@ signal health_changed(new_health: int)
 enum STATE {IDLE, RUN, DASH}
 @onready var anim = $AnimationPlayer
 @onready var hurtbox = $Hurtbox
-@onready var fx = $fx
+@onready var fx = $FX
 
 const SPEED = 300.0
 const DASH_SPEED = 500.0
 const DASH_TIME = 0.2 # make this an ability to change length
 const DASH_COOLDOWN = 0.3 # make ability to change cooldown
-const INVINCIBLE_TIME = 1.0
+const INVINCIBLE_TIME = 0.5
 
 var state : STATE = STATE.IDLE
 var facing := "right"

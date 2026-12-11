@@ -4,5 +4,5 @@
 
 [resource]
 shader = ExtResource("1_lwpyw")
-shader_parameter/hit_flash_color = Color(1, 0.42000002, 0.42000002, 1)
-shader_parameter/hit_flash_on = false
+shader_parameter/hit_flash_color = Color(1, 0, 0, 1)
+shader_parameter/hit_flash_on = true
