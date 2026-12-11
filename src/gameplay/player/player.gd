@@ -5,6 +5,7 @@ signal health_changed(new_health: int)
 enum STATE {IDLE, RUN, DASH}
 @onready var anim = $AnimationPlayer
 @onready var hurtbox = $Hurtbox
+@onready var fx = $fx
 
 const SPEED = 300.0
 const DASH_SPEED = 500.0
@@ -103,6 +104,7 @@ func _facing_to_vector() -> Vector2:
 func take_damage():
 	if health >0:
 		health -= 1;
+		fx.play("hitflash")
 		update_health_display()
 func update_health_display():
 	health_changed.emit(health)

@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://ci5se2ff7f3gw"]
 
 [ext_resource type="Script" uid="uid://cf8jchttqcgro" path="res://src/gameplay/player/player.gd" id="1_2bvh7"]
+[ext_resource type="Shader" uid="uid://if7kug42mm3t" path="res://src/shaders/hitflash.gdshader" id="2_7og37"]
 [ext_resource type="Texture2D" uid="uid://u5msdrgas60b" path="res://assets/animations/player/idle/robot_hero_idle_front_sheet_256x64.png" id="2_wa5q6"]
 [ext_resource type="Texture2D" uid="uid://x4qolryt27hy" path="res://assets/animations/player/dash/robot_hero_dash_all_sheet_512x256.png" id="3_qeda6"]
 [ext_resource type="Texture2D" uid="uid://bj78raw5w44fl" path="res://assets/animations/player/idle/robot_hero_idle_back_sheet_256x64.png" id="3_wa5q6"]
 [ext_resource type="Texture2D" uid="uid://dejeiv6bdy604" path="res://assets/animations/player/idle/robot_hero_idle_side_right_sheet_256x64.png" id="3_yfsif"]
 [ext_resource type="Texture2D" uid="uid://c75nqenl3eolw" path="res://assets/animations/player/walk/robot_hero_walk_all_sheet_512x256.png" id="5_wa5q6"]
 [ext_resource type="Shape2D" uid="uid://fouxd7l44ltr" path="res://assets/tres/player/collision.tres" id="7_eqbko"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eqbko"]
+shader = ExtResource("2_7og37")
+shader_parameter/hit_flash_color = Color(1, 0.42000002, 0.42000002, 1)
+shader_parameter/hit_flash_on = false
 
 [sub_resource type="Animation" id="Animation_km0ph"]
 length = 0.001
@@ -106,10 +112,39 @@ tracks/7/keys = {
 "update": 0,
 "values": [Vector2(1.405, 1)]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_51iri"]
+resource_name = "hit"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wa5q6"]
 _data = {
-&"RESET": SubResource("Animation_km0ph")
+&"RESET": SubResource("Animation_km0ph"),
+&"hit": SubResource("Animation_51iri")
 }
 
 [sub_resource type="Animation" id="Animation_o6jv2"]
@@ -1204,12 +1239,50 @@ _data = {
 &"up": SubResource("Animation_7og37")
 }
 
+[sub_resource type="Animation" id="Animation_5rqpc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_m5oiw"]
+resource_name = "hit"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4dtxj"]
+_data = {
+&"RESET": SubResource("Animation_5rqpc"),
+&"hitflash": SubResource("Animation_m5oiw")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=1819890452 groups=["Enemy", "Player"]]
 z_index = 1
 collision_mask = 6
 script = ExtResource("1_2bvh7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1337536848]
+material = SubResource("ShaderMaterial_eqbko")
 position = Vector2(0, 3)
 scale = Vector2(0.5, 0.5)
 
@@ -1229,3 +1302,6 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1397615668]
 scale = Vector2(1.405, 1)
 shape = ExtResource("7_eqbko")
+
+[node name="fx" type="AnimationPlayer" parent="." unique_id=1074301712]
+libraries/ = SubResource("AnimationLibrary_4dtxj")
