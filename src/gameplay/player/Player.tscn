@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ci5se2ff7f3gw"]
 
 [ext_resource type="Script" uid="uid://cf8jchttqcgro" path="res://src/gameplay/player/player.gd" id="1_2bvh7"]
-[ext_resource type="Texture2D" uid="uid://dvhrmx7h6yp5s" path="res://assets/animations/prototype/Character-idle.png" id="2_2bvh7"]
 [ext_resource type="Texture2D" uid="uid://cxomovi56elg4" path="res://assets/animations/prototype/walking model.png" id="3_km0ph"]
+[ext_resource type="Texture2D" uid="uid://dejeiv6bdy604" path="res://assets/animations/player/idle/robot_hero_idle_side_right_sheet_256x64.png" id="3_yfsif"]
 
 [sub_resource type="Animation" id="Animation_km0ph"]
 length = 0.001
@@ -129,7 +129,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-13, 3)]
+"values": [Vector2(0, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -153,7 +153,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_2bvh7")]
+"values": [ExtResource("3_yfsif")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -194,7 +194,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(13, 3)]
+"values": [Vector2(0, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -230,7 +230,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [ExtResource("2_2bvh7")]
+"values": [ExtResource("3_yfsif")]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -568,8 +568,8 @@ _data = {
 &"up": SubResource("Animation_7og37")
 }
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sn8xv"]
-height = 42.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7fi2"]
+size = Vector2(20, 28)
 
 [node name="Player" type="CharacterBody2D" unique_id=1819890452 groups=["Enemy", "Player"]]
 z_index = 1
@@ -578,11 +578,11 @@ script = ExtResource("1_2bvh7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1337536848]
 position = Vector2(0, 3)
+scale = Vector2(0.5, 0.5)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1004473263]
 libraries/ = SubResource("AnimationLibrary_wa5q6")
 libraries/run = SubResource("AnimationLibrary_eqbko")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408441556]
-position = Vector2(0, 2)
-shape = SubResource("CapsuleShape2D_sn8xv")
+shape = SubResource("RectangleShape2D_r7fi2")
