@@ -26,7 +26,7 @@ func _get_input():
 			facing = "down" if input_direction.y > 0 else "up"
 		anim.play("run/"+facing)
 	else:
-		anim.play("idle_"+last_horizontal)
+		anim.play("idle/"+last_horizontal)
 func _physics_process(_delta: float) -> void:
 	_get_input()
 	move_and_slide()
