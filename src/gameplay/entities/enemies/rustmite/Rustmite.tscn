@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cbg6ll2lbl5b6"]
 
 [ext_resource type="AnimationLibrary" uid="uid://cf6vt0s8j4v0d" path="res://assets/tres/player/animations/idle.res" id="1_n3tfn"]
+[ext_resource type="Script" uid="uid://ds8qectupa056" path="res://src/gameplay/entities/enemies/rustmite/rustmite.gd" id="1_vao4h"]
+[ext_resource type="Material" uid="uid://daa381l8oof8t" path="res://assets/shaders/hitflash.tres" id="2_1chia"]
 [ext_resource type="Texture2D" uid="uid://dyfmewh7kp0ws" path="res://assets/animations/enemy/rustmite/walk/rustmite_walk_all_sheet_512x256.png" id="2_caaml"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ikhwa"]
@@ -281,21 +283,115 @@ _data = {
 &"up": SubResource("Animation_txywb")
 }
 
-[node name="Rustmite" type="CharacterBody2D" unique_id=264993168]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sn8xv"]
+
+[sub_resource type="Animation" id="Animation_5rqpc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.42000002, 0.42000002, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_xhfh1"]
+length = 2.0
+step = 0.016666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666669, 0.33333334, 0.5, 0.66666675, 0.8333333, 1, 1.1666665, 1.3333333, 1.5000001, 1.6666667, 1.8333333, 2),
+"transitions": PackedFloat32Array(1, 0.3, 1, 0.3, 1, 0.3, 1, 0.3, 1, 0.3, 1, 0.3, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_m5oiw"]
+resource_name = "hit"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ingyj"]
+_data = {
+&"RESET": SubResource("Animation_5rqpc"),
+&"detected": SubResource("Animation_xhfh1"),
+&"hitflash": SubResource("Animation_m5oiw")
+}
+
+[node name="Rustmite" type="CharacterBody2D" unique_id=264993168 groups=["Enemy"]]
 collision_layer = 2
 collision_mask = 7
+script = ExtResource("1_vao4h")
+health = 1
+speed = 25.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872932951]
 position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_ikhwa")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=65423443]
+material = ExtResource("2_1chia")
 scale = Vector2(0.5, 0.5)
 hframes = 8
 vframes = 4
-frame = 24
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=962562232]
 libraries/ = SubResource("AnimationLibrary_s2vwp")
 libraries/idle = ExtResource("1_n3tfn")
-libraries/walk = SubResource("AnimationLibrary_xhfh1")
+libraries/run = SubResource("AnimationLibrary_xhfh1")
+
+[node name="Detection" type="Area2D" parent="." unique_id=1908154111]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=790445082]
+position = Vector2(0, 5)
+scale = Vector2(3.39, 3.39)
+shape = SubResource("RectangleShape2D_sn8xv")
+
+[node name="fx" type="AnimationPlayer" parent="." unique_id=1862439793]
+libraries/ = SubResource("AnimationLibrary_ingyj")
