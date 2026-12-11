@@ -2,14 +2,24 @@ extends CharacterBody2D
 
 signal health_changed(new_health: int)
 
+enum STATE {IDLE, RUN, DASH}
 @onready var anim = $AnimationPlayer
-const SPEED = 300.0
-var alive : bool = true
 
-@export var health = 3
-var max_health = 11
+const SPEED = 300.0
+const DASH_SPEED = 500.0
+const DASH_TIME = 0.2 # make this an ability to change length
+const DASH_COOLDOWN = 0.3 # make ability to change cooldown
+
+var state : STATE = STATE.IDLE
 var facing := "right"
-var last_horizontal := "right"
+var alive : bool = true
+var dash_timer := 0.0
+var dash_cooldown_timer := 0.0
+var dash_direction := Vector2.ZERO
+
+var max_health = 11
+@export var health = 5
+
 func _ready():
 	update_health_display()
 	anim.play("RESET")
@@ -19,17 +29,82 @@ func _get_input():
 	velocity = input_direction * SPEED
 	if input_direction != Vector2.ZERO:
 		if input_direction.x != 0:
-			last_horizontal = "right" if input_direction.x > 0 else "left"
-		if abs(input_direction.x) > abs(input_direction.y):
-			facing = last_horizontal
+			facing = "right" if input_direction.x > 0 else "left"
 		else:
 			facing = "down" if input_direction.y > 0 else "up"
 		anim.play("run/"+facing)
 	else:
-		anim.play("idle/"+last_horizontal)
-func _physics_process(_delta: float) -> void:
-	_get_input()
+		anim.play("idle/"+facing)
+	
+func _physics_process(delta: float) -> void:
+	dash_cooldown_timer = max(dash_cooldown_timer - delta,0.0)
+	match state:
+		STATE.IDLE:
+			_state_idle()
+		STATE.RUN:
+			_state_run()
+		STATE.DASH:
+			_state_dash(delta)
 	move_and_slide()
+func _state_idle():
+	velocity = Vector2.ZERO
+	anim.play("idle/"+facing)
+	if _try_dash():
+		return
+	if _get_move_input() != Vector2.ZERO:
+		_change_state(STATE.RUN)
+func _state_run():
+	var dir = _get_move_input()
+	if dir == Vector2.ZERO:
+		_change_state(STATE.IDLE)
+		return
+
+	_update_facing(dir)
+	velocity = dir * SPEED
+	anim.play("run/" + facing)
+
+	_try_dash()
+func _state_dash(delta: float):
+	velocity = dash_direction * DASH_SPEED
+	dash_timer -= delta
+	if dash_timer <= 0.0:
+		_set_dash_collision(false)
+		dash_cooldown_timer = DASH_COOLDOWN
+		_change_state(STATE.RUN if _get_move_input() != Vector2.ZERO else STATE.IDLE)
+# ---------- Helpers ----------
+func _set_dash_collision(dashing: bool):
+	set_collision_mask_value(2, not dashing)   # player ignores enemies
+	set_collision_layer_value(1, not dashing)  # enemies ignore player
+func _change_state(new_state: STATE):
+	state = new_state
+
+func _try_dash() -> bool:
+	if Input.is_action_just_pressed("dash") and dash_cooldown_timer <= 0.0:
+		var dir = _get_move_input()
+		dash_direction = dir if dir != Vector2.ZERO else _facing_to_vector()
+		_update_facing(dash_direction)
+		dash_timer = DASH_TIME
+		anim.play("dash/" + facing)
+		_set_dash_collision(true)
+		_change_state(STATE.DASH)
+		return true
+	return false
+
+func _get_move_input() -> Vector2:
+	return Input.get_vector("left", "right", "up", "down")
+
+func _update_facing(dir: Vector2):
+	if dir.x != 0:
+		facing = "right" if dir.x > 0 else "left"
+	elif dir.y != 0:
+		facing = "down" if dir.y > 0 else "up"
+
+func _facing_to_vector() -> Vector2:
+	match facing:
+		"right": return Vector2.RIGHT
+		"left": return Vector2.LEFT
+		"up": return Vector2.UP
+		_: return Vector2.DOWN
 func take_damage():
 	if health >0:
 		health -= 1;

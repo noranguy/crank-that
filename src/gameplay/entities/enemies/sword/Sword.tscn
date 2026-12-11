@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cwefjuabgcm7h" path="res://assets/animations/prototype/enemies/Goblin Fighter.png" id="1_3d2jb"]
 [ext_resource type="Script" uid="uid://cmohgjy6ruclm" path="res://src/gameplay/entities/enemies/sword/sword.gd" id="1_s2vwp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e2a7j"]
-size = Vector2(29, 43)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qeda6"]
+height = 43.0
 
 [sub_resource type="Animation" id="Animation_3d2jb"]
 length = 0.9
@@ -310,11 +310,13 @@ _data = {
 }
 
 [node name="Sword" type="CharacterBody2D" unique_id=264993168]
+collision_layer = 2
+collision_mask = 7
 script = ExtResource("1_s2vwp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872932951]
 position = Vector2(2.5, -3.5)
-shape = SubResource("RectangleShape2D_e2a7j")
+shape = SubResource("CapsuleShape2D_qeda6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=65423443]
 texture = ExtResource("1_3d2jb")
