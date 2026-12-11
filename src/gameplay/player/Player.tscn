@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bj78raw5w44fl" path="res://assets/animations/player/idle/robot_hero_idle_back_sheet_256x64.png" id="3_wa5q6"]
 [ext_resource type="Texture2D" uid="uid://dejeiv6bdy604" path="res://assets/animations/player/idle/robot_hero_idle_side_right_sheet_256x64.png" id="3_yfsif"]
 [ext_resource type="Texture2D" uid="uid://c75nqenl3eolw" path="res://assets/animations/player/walk/robot_hero_walk_all_sheet_512x256.png" id="5_wa5q6"]
+[ext_resource type="Shape2D" uid="uid://fouxd7l44ltr" path="res://assets/tres/player/collision.tres" id="7_eqbko"]
 
 [sub_resource type="Animation" id="Animation_km0ph"]
 length = 0.001
@@ -1203,9 +1204,6 @@ _data = {
 &"up": SubResource("Animation_7og37")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7fi2"]
-size = Vector2(20, 28)
-
 [node name="Player" type="CharacterBody2D" unique_id=1819890452 groups=["Enemy", "Player"]]
 z_index = 1
 collision_mask = 6
@@ -1223,4 +1221,11 @@ libraries/run = SubResource("AnimationLibrary_eqbko")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1408441556]
 scale = Vector2(1.405, 1)
-shape = SubResource("RectangleShape2D_r7fi2")
+shape = ExtResource("7_eqbko")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1273115937]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1397615668]
+scale = Vector2(1.405, 1)
+shape = ExtResource("7_eqbko")

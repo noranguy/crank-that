@@ -4,11 +4,13 @@ signal health_changed(new_health: int)
 
 enum STATE {IDLE, RUN, DASH}
 @onready var anim = $AnimationPlayer
+@onready var hurtbox = $Hurtbox
 
 const SPEED = 300.0
 const DASH_SPEED = 500.0
 const DASH_TIME = 0.2 # make this an ability to change length
 const DASH_COOLDOWN = 0.3 # make ability to change cooldown
+const INVINCIBLE_TIME = 1.0
 
 var state : STATE = STATE.IDLE
 var facing := "right"
@@ -17,6 +19,8 @@ var dash_timer := 0.0
 var dash_cooldown_timer := 0.0
 var dash_direction := Vector2.ZERO
 
+var invincible_timer := 0.0
+
 var max_health = 11
 @export var health = 5
 
@@ -24,20 +28,10 @@ func _ready():
 	update_health_display()
 	anim.play("RESET")
 	
-func _get_input():
-	var input_direction = Input.get_vector("left", "right","up", "down")
-	velocity = input_direction * SPEED
-	if input_direction != Vector2.ZERO:
-		if input_direction.x != 0:
-			facing = "right" if input_direction.x > 0 else "left"
-		else:
-			facing = "down" if input_direction.y > 0 else "up"
-		anim.play("run/"+facing)
-	else:
-		anim.play("idle/"+facing)
-	
 func _physics_process(delta: float) -> void:
 	dash_cooldown_timer = max(dash_cooldown_timer - delta,0.0)
+	invincible_timer = max(invincible_timer - delta, 0.0)
+	_check_enemy_contact()
 	match state:
 		STATE.IDLE:
 			_state_idle()
@@ -98,13 +92,14 @@ func _update_facing(dir: Vector2):
 		facing = "right" if dir.x > 0 else "left"
 	elif dir.y != 0:
 		facing = "down" if dir.y > 0 else "up"
-
 func _facing_to_vector() -> Vector2:
 	match facing:
 		"right": return Vector2.RIGHT
 		"left": return Vector2.LEFT
 		"up": return Vector2.UP
 		_: return Vector2.DOWN
+		
+# Health and damage
 func take_damage():
 	if health >0:
 		health -= 1;
@@ -112,3 +107,9 @@ func take_damage():
 func update_health_display():
 	health_changed.emit(health)
 	print(health)
+func _check_enemy_contact():
+	if invincible_timer > 0.0 or state == STATE.DASH:
+		return
+	if hurtbox.has_overlapping_bodies():
+		take_damage()
+		invincible_timer = INVINCIBLE_TIME
