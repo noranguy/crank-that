@@ -789,3 +789,5 @@ shape = SubResource("RectangleShape2D_sn8xv")
 
 [node name="fx" type="AnimationPlayer" parent="." unique_id=1862439793]
 libraries/ = SubResource("AnimationLibrary_ingyj")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=753990971]
