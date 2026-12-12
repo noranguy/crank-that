@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://dumly6comv6g3"]
+
+[ext_resource type="StyleBox" uid="uid://kfdsgfcpw75c" path="res://assets/tres/theme/new_style_box_flat_menu.tres" id="1_v4fuc"]
+[ext_resource type="FontFile" uid="uid://b3q08lad6f87" path="res://assets/tres/theme/font/MidnightLetters-Regular.otf" id="2_18fgo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h71pi"]
+bg_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
+
+[resource]
+default_font = ExtResource("2_18fgo")
+default_font_size = 12
+Button/styles/normal = SubResource("StyleBoxFlat_h71pi")
+PanelContainer/styles/panel = ExtResource("1_v4fuc")
+RichTextLabel/colors/default_color = Color(0.47843137, 0.09411765, 0.07058824, 1)
+RichTextLabel/colors/font_outline_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
+RichTextLableTitle/base_type = &"RichTextLabel"
+RichTextLableTitle/font_sizes/normal_font_size = 32

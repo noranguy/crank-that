@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bil7w7ruvxr1x"]
+
+[ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="1_h71pi"]
+[ext_resource type="PackedScene" uid="uid://ccikivndtlqvw" path="res://src/ui/intro/start.tscn" id="2_etalv"]
+
+[node name="TitleScreen" type="Control" unique_id=425419534]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_h71pi")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1574119988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1546885139]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, 0)
+
+[node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=751134982]
+layout_mode = 2
+theme_type_variation = &"RichTextLableTitle"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/outline_size = 2
+text = "CRANK 
+THAT!"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Start" parent="PanelContainer/VBoxContainer" unique_id=405463905 instance=ExtResource("2_etalv")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Quit" parent="PanelContainer/VBoxContainer" unique_id=1585273196 instance=ExtResource("2_etalv")]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Quit"
