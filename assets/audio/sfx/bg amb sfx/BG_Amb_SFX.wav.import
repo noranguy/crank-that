@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cp2mvok8kcngt"
+path="res://.godot/imported/BG_Amb_SFX.wav-3a2290bc3303139f4e3e6b0252abc66a.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/bg amb sfx/BG_Amb_SFX.wav"
+dest_files=["res://.godot/imported/BG_Amb_SFX.wav-3a2290bc3303139f4e3e6b0252abc66a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
