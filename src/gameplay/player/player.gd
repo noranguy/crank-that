@@ -6,6 +6,9 @@ enum STATE {IDLE, RUN, DASH}
 @onready var anim = $AnimationPlayer
 @onready var hurtbox = $Hurtbox
 @onready var fx = $FX
+@onready var sfx_walk = $SFX/Walk
+@onready var sfx_dodge = $SFX/Dodge
+
 
 const SPEED = 300.0
 const DASH_SPEED = 500.0
@@ -51,13 +54,15 @@ func _state_idle():
 func _state_run():
 	var dir = _get_move_input()
 	if dir == Vector2.ZERO:
+		sfx_walk.stop()
 		_change_state(STATE.IDLE)
 		return
 
 	_update_facing(dir)
 	velocity = dir * SPEED
 	anim.play("run/" + facing)
-
+	if not sfx_walk.playing:
+		sfx_walk.play()
 	_try_dash()
 func _state_dash(delta: float):
 	velocity = dash_direction * DASH_SPEED
@@ -80,6 +85,8 @@ func _try_dash() -> bool:
 		_update_facing(dash_direction)
 		dash_timer = DASH_TIME
 		anim.play("dash/" + facing)
+		sfx_walk.stop()
+		sfx_dodge.play()
 		_set_dash_collision(true)
 		_change_state(STATE.DASH)
 		return true

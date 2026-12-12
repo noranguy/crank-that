@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cf8jchttqcgro" path="res://src/gameplay/player/player.gd" id="1_2bvh7"]
 [ext_resource type="Shader" uid="uid://dc1d0iiimgo35" path="res://assets/shaders/hitflash.gdshader" id="2_7og37"]
+[ext_resource type="AudioStream" uid="uid://dyq1f2wmfg4fq" path="res://assets/audio/sfx/player/Player_Walk.wav" id="2_21ga0"]
 [ext_resource type="Texture2D" uid="uid://u5msdrgas60b" path="res://assets/animations/player/idle/robot_hero_idle_front_sheet_256x64.png" id="2_wa5q6"]
+[ext_resource type="AudioStream" uid="uid://q3uh6clcvl2f" path="res://assets/audio/sfx/player/Player_Dodge.wav" id="3_2s24v"]
 [ext_resource type="Texture2D" uid="uid://x4qolryt27hy" path="res://assets/animations/player/dash/robot_hero_dash_all_sheet_512x256.png" id="3_qeda6"]
 [ext_resource type="Texture2D" uid="uid://bj78raw5w44fl" path="res://assets/animations/player/idle/robot_hero_idle_back_sheet_256x64.png" id="3_wa5q6"]
 [ext_resource type="Texture2D" uid="uid://dejeiv6bdy604" path="res://assets/animations/player/idle/robot_hero_idle_side_right_sheet_256x64.png" id="3_yfsif"]
@@ -1241,3 +1243,13 @@ shape = ExtResource("7_eqbko")
 
 [node name="FX" type="AnimationPlayer" parent="." unique_id=1074301712]
 libraries/ = SubResource("AnimationLibrary_4dtxj")
+
+[node name="SFX" type="Node2D" parent="." unique_id=382822140]
+
+[node name="Walk" type="AudioStreamPlayer2D" parent="SFX" unique_id=1566431442]
+stream = ExtResource("2_21ga0")
+bus = &"SFX"
+
+[node name="Dodge" type="AudioStreamPlayer2D" parent="SFX" unique_id=306576160]
+stream = ExtResource("3_2s24v")
+bus = &"Dodge"

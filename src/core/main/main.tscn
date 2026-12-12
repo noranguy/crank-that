@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c2insgnjctigt" path="res://src/core/autoload/enemy_spawner.gd" id="6_ijhwt"]
 [ext_resource type="Script" uid="uid://d3ngy77o3evud" path="res://src/core/autoload/player_room.gd" id="7_hnitr"]
 [ext_resource type="Script" uid="uid://cwv0qdw5o4ur2" path="res://src/core/autoload/camera.gd" id="8_ahfbv"]
+[ext_resource type="AudioStream" uid="uid://dc1tsojvhvhv7" path="res://assets/audio/music/Crank_Bt.wav" id="9_qgxaa"]
 
 [node name="Main" type="Node2D" unique_id=476607068]
 script = ExtResource("1_5fl30")
@@ -22,6 +23,7 @@ z_index = 10
 position = Vector2(160, 90)
 
 [node name="Sword" parent="." unique_id=264993168 groups=["Enemy"] instance=ExtResource("5_yfg2f")]
+visible = false
 
 [node name="Dungeon" parent="." unique_id=1914196844 instance=ExtResource("4_5fl30")]
 
@@ -39,3 +41,8 @@ script = ExtResource("8_ahfbv")
 dungeon = NodePath("../Dungeon")
 player_room = NodePath("../PlayerRoom")
 speed = null
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=610869552]
+stream = ExtResource("9_qgxaa")
+autoplay = true
+bus = &"BG"
