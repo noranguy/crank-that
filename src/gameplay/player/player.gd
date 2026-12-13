@@ -127,6 +127,6 @@ func _check_enemy_contact():
 		invincible_timer = INVINCIBLE_TIME
 func _apply_stats() -> void:
 	health = max(1, RunStats.health)
-	speed = SPEED * (1.0 + RunStats.speed * 0.05)
-	agility = DASH_COOLDOWN * (1.0 - RunStats.agility * 0.05)  # -5% per level
+	speed = SPEED * (1.0 + RunStats.speed * 0.1)
+	agility = DASH_COOLDOWN * (1.0 - RunStats.agility * 0.1)  # -5% per level
 	power = RunStats.power
