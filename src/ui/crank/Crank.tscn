@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cue7157ra6is2"]
+
+[ext_resource type="Script" uid="uid://clykgwe473w4d" path="res://src/ui/crank/crank.gd" id="1_nr3kx"]
+[ext_resource type="Texture2D" uid="uid://dl2tsnryf6t0g" path="res://assets/ui/crank/background.png" id="2_ji22m"]
+
+[node name="Crank" type="Control" unique_id=299959762]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nr3kx")
+
+[node name="Tics" type="Sprite2D" parent="." unique_id=2096213905]
+z_index = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1221199353]
+texture = ExtResource("2_ji22m")

@@ -1,0 +1,45 @@
+class_name Crank
+extends Control
+
+signal level_changed(new_level: int)
+
+enum Stat { HEALTH, SPEED, DAMAGE }
+
+const TICS_PATH := "res://assets/ui/crank/%d.png"
+const MAX := 11
+const PALETTE: ColorPalette = preload("res://assets/tres/ui/crank.tres")
+
+static var _textures: Array[Texture2D] = []
+
+@export var stat: Stat = Stat.HEALTH: set = set_stat
+@export_range(0, 11) var level: int = 0: set = set_level
+
+@onready var tics = $Tics
+
+func _ready() -> void:
+	if _textures.is_empty():
+		for i in range(MAX + 1):
+			_textures.append(load(TICS_PATH % i) as Texture2D)
+	_apply_color()
+	_refresh()
+
+func set_stat(value: Stat) -> void:
+	stat = value
+	if is_node_ready():
+		_apply_color()
+
+func set_level(value: int) -> void:
+	var new_level := clampi(value, 0, MAX)
+	if new_level == level:
+		return
+	level = new_level
+	if is_node_ready():
+		_refresh()
+	level_changed.emit(level)
+
+func _apply_color() -> void:
+	if stat < PALETTE.colors.size():
+		tics.modulate = PALETTE.colors[stat]
+
+func _refresh() -> void:
+	tics.texture = _textures[level]

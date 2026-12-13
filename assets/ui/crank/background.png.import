@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clltpjnsugvpa"
-path="res://.godot/imported/7.png-3fab49422665afec09b042d041119518.ctex"
+uid="uid://dl2tsnryf6t0g"
+path="res://.godot/imported/background.png-4a06dea4bed330af425b2d5ba3a39357.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/health/7.png"
-dest_files=["res://.godot/imported/7.png-3fab49422665afec09b042d041119518.ctex"]
+source_file="res://assets/ui/crank/background.png"
+dest_files=["res://.godot/imported/background.png-4a06dea4bed330af425b2d5ba3a39357.ctex"]
 
 [params]
 
