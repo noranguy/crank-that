@@ -11,3 +11,7 @@ func _ready() -> void:
 	player.global_position = dungeon.get_start_position()
 	dungeon.print_combat_positions()
 	enemy_spawner.spawn_all()
+	enemy_spawner.boss_defeated.connect(_on_boss_defeated)
+	
+func _on_boss_defeated() -> void:
+	get_tree().change_scene_to_file("res://src/ui/GameScene/GameWin.tscn")

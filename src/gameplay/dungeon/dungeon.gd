@@ -18,7 +18,7 @@ const ROOM_SIZES := {
 	RoomType.START: [Vector2i(11, 9)],
 	RoomType.COMBAT: [Vector2i(21, 13), Vector2i(17, 11), Vector2i(19, 11)],
 	RoomType.INTERACT: [Vector2i(11, 9), Vector2i(13, 11)],
-	RoomType.BOSS: [Vector2i(21, 13)],
+	RoomType.BOSS: [Vector2i(25, 19)],
 }
 const GAP := Vector2i(3,3)
 const CORRIDOR_WIDTH = 3

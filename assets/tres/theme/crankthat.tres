@@ -1,5 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://dumly6comv6g3"]
 
+[ext_resource type="Texture2D" uid="uid://d1xs2o5eg80u6" path="res://assets/ui/texture.png" id="1_18fgo"]
 [ext_resource type="FontFile" uid="uid://b3q08lad6f87" path="res://assets/tres/theme/font/MidnightLetters-Regular.otf" id="2_18fgo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18fgo"]
@@ -12,6 +13,11 @@ bg_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
 bg_color = Color(0.47843137, 0.09411765, 0.07058824, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ji22m"]
+texture = ExtResource("1_18fgo")
+expand_margin_left = 55.0
+expand_margin_right = 17.0
+expand_margin_bottom = 70.0
+modulate_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
 
 [resource]
 default_font = ExtResource("2_18fgo")

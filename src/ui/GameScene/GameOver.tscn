@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bjhiueb8oq4ww"]
+
+[ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="1_1mdvh"]
+[ext_resource type="Script" uid="uid://cujj40fj5nhbc" path="res://src/ui/GameScene/game_over.gd" id="2_2mknv"]
+[ext_resource type="PackedScene" uid="uid://ccikivndtlqvw" path="res://src/ui/intro/start.tscn" id="6_kuqog"]
+[ext_resource type="AudioStream" uid="uid://pbnfxnhnbymt" path="res://assets/audio/music/Crank_Amb.wav" id="7_ljx41"]
+
+[node name="GameOver" type="Control" unique_id=1214338452]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1mdvh")
+script = ExtResource("2_2mknv")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1518107320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_1mdvh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2043216920]
+custom_maximum_size = Vector2(260, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=36406146]
+layout_mode = 2
+theme_type_variation = &"RichTextLableTitle"
+text = "GAME OVER"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Start" parent="PanelContainer/VBoxContainer" unique_id=405463905 instance=ExtResource("6_kuqog")]
+layout_mode = 2
+text = "Start Again"
+
+[node name="Quit" parent="PanelContainer/VBoxContainer" unique_id=979115964 instance=ExtResource("6_kuqog")]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=736831513]
+stream = ExtResource("7_ljx41")
+autoplay = true
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1572348137]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=1969307158]

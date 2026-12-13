@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0w7s0kqx32kp"]
 
-[ext_resource type="Script" uid="uid://dig7cxe30nme" path="res://src/ui/health/hud.gd" id="1_2uyxx"]
+[ext_resource type="Script" uid="uid://dig7cxe30nme" path="res://src/ui/HUD/hud.gd" id="1_2uyxx"]
 [ext_resource type="PackedScene" uid="uid://cue7157ra6is2" path="res://src/ui/crank/Crank.tscn" id="4_mcpds"]
 [ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="5_ljlc2"]
 

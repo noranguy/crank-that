@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 signal health_changed(new_health: int)
 
-enum STATE {IDLE, RUN, DASH}
+enum STATE {IDLE, RUN, DASH, DEAD}
 @onready var anim = $AnimationPlayer
 @onready var hurtbox = $Hurtbox
 @onready var fx = $FX
@@ -37,7 +37,10 @@ func _ready():
 	anim.play("RESET")
 	
 func _physics_process(delta: float) -> void:
-	dash_cooldown_timer = max(dash_cooldown_timer - delta,0.0)
+	if state == STATE.DEAD:
+		return   # nothing runs once dead, including move_and_slide()
+
+	dash_cooldown_timer = max(dash_cooldown_timer - delta, 0.0)
 	invincible_timer = max(invincible_timer - delta, 0.0)
 	_check_enemy_contact()
 	match state:
@@ -47,7 +50,8 @@ func _physics_process(delta: float) -> void:
 			_state_run()
 		STATE.DASH:
 			_state_dash(delta)
-	move_and_slide()
+	if is_inside_tree():
+		move_and_slide()
 func _state_idle():
 	velocity = Vector2.ZERO
 	anim.play("idle/"+facing)
@@ -75,7 +79,8 @@ func _state_dash(delta: float):
 		_set_dash_collision(false)
 		dash_cooldown_timer = agility
 		_change_state(STATE.RUN if _get_move_input() != Vector2.ZERO else STATE.IDLE)
-# ---------- Helpers ----------
+func _state_dead():
+	velocity = Vector2.ZERO
 func _set_dash_collision(dashing: bool):
 	set_collision_mask_value(2, not dashing)   # player ignores enemies
 	set_collision_layer_value(1, not dashing)  # enemies ignore player
@@ -119,11 +124,24 @@ func _facing_to_vector() -> Vector2:
 		
 # Health and damage
 func take_damage():
-	if health >0:
-		health -= 1
-		sfx_damage.play()
-		fx.play("hitflash")
-		update_health_display()
+	if state == STATE.DEAD or state == STATE.DASH or invincible_timer > 0.0:
+		return
+	health -= 1
+	invincible_timer = INVINCIBLE_TIME
+	sfx_damage.play()
+	fx.play("hitflash")
+	update_health_display()
+	if health <= 0:
+		_die()
+func _die() -> void:
+	if state == STATE.DEAD:
+		return
+	state = STATE.DEAD
+	velocity = Vector2.ZERO
+	sfx_walk.stop()
+	hurtbox.set_deferred("monitoring", false)
+	await get_tree().create_timer(0.8).timeout
+	get_tree().change_scene_to_file("res://src/ui/GameScene/GameOver.tscn")
 func update_health_display():
 	health_changed.emit(health)
 	print(health)
@@ -132,9 +150,8 @@ func _check_enemy_contact():
 		return
 	if hurtbox.has_overlapping_bodies():
 		take_damage()
-		invincible_timer = INVINCIBLE_TIME
 func _apply_stats() -> void:
 	health = max(1, RunStats.health)
 	speed = SPEED * (1.0 + RunStats.speed * 0.1)
-	agility = DASH_COOLDOWN * (1.0 - RunStats.agility * 0.1)  # -5% per level
+	agility = DASH_COOLDOWN * (1.0 - RunStats.agility * 0.1)
 	power = RunStats.power

@@ -7,6 +7,14 @@ var agility := 0
 var power := 0
 var speed := 0
 
+const WIN_POINTS := 3
+const LOSS_POINTS := 1
+
+func award_win() -> void:
+	add_points(WIN_POINTS)
+
+func award_loss() -> void:
+	add_points(LOSS_POINTS)
 func _ready() -> void:
 	load_progress()
 

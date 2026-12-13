@@ -24,13 +24,13 @@ func _physics_process(delta: float) -> void:
 		EnemyState.DEAD: handle_dead(delta)
 
 
-func handle_chase(delta:float) -> void:
+func handle_chase(_delta:float) -> void:
 	dir = (player.global_position - global_position).normalized()
 	velocity = dir * speed
 	_play_move_anim()
 	move_and_slide()
 
-func handle_dead(delta:float) -> void:
+func handle_dead(_delta:float) -> void:
 	queue_free()
 func _play_move_anim() -> void:
 	if dir == Vector2.ZERO:

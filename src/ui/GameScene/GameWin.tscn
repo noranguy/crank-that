@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://c56f0mb1l4s3b"]
+
+[ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="1_whbmh"]
+[ext_resource type="Script" uid="uid://ehf0r4c0cibo" path="res://src/ui/GameScene/game_win.gd" id="2_akkwf"]
+[ext_resource type="AudioStream" uid="uid://77bna7hh6of2" path="res://assets/audio/sfx/ui/UI_Hover.wav" id="3_jku58"]
+[ext_resource type="PackedScene" uid="uid://ccikivndtlqvw" path="res://src/ui/intro/start.tscn" id="3_usxej"]
+[ext_resource type="AudioStream" uid="uid://d0lmcmkbm11gn" path="res://assets/audio/sfx/ui/UI_Confirm.wav" id="4_6onyo"]
+[ext_resource type="AudioStream" uid="uid://pbnfxnhnbymt" path="res://assets/audio/music/Crank_Amb.wav" id="4_kq6pq"]
+[ext_resource type="AudioStream" uid="uid://btlsw8tjw3a7k" path="res://assets/audio/sfx/ui/UI_Click.wav" id="5_fkrvt"]
+
+[node name="GameWin" type="Control" unique_id=1214338452]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_whbmh")
+script = ExtResource("2_akkwf")
+hover = ExtResource("3_jku58")
+confirm = ExtResource("4_6onyo")
+click = ExtResource("5_fkrvt")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1518107320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_whbmh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2043216920]
+custom_maximum_size = Vector2(260, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=36406146]
+layout_mode = 2
+theme_type_variation = &"RichTextLableTitle"
+text = "YOU BEAT 
+MOSSBOSS"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Start" parent="PanelContainer/VBoxContainer" unique_id=405463905 instance=ExtResource("3_usxej")]
+layout_mode = 2
+text = "Start Again"
+
+[node name="Quit" parent="PanelContainer/VBoxContainer" unique_id=979115964 instance=ExtResource("3_usxej")]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=736831513]
+stream = ExtResource("4_kq6pq")
+autoplay = true
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1572348137]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=1969307158]

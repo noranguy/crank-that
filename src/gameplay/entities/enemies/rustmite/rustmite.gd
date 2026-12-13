@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 		EnemyState.EXPLODE: pass
 
 # states
-func handle_idle(delta:float) ->void:
+func handle_idle(_delta:float) ->void:
 	velocity = Vector2.ZERO
 	
 func handle_patrol(delta: float) -> void:
@@ -55,7 +55,7 @@ func handle_patrol(delta: float) -> void:
 	_play_move_anim()
 	move_and_slide()
 
-func handle_chase(delta: float) -> void:
+func handle_chase(_delta: float) -> void:
 	if not is_instance_valid(player):
 		state = EnemyState.PATROL
 		return
