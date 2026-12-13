@@ -93,7 +93,7 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(14.365, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-level = 5
+level = 3
 
 [node name="RichTextLabel" parent="VBoxContainer/HBoxContainer/Health" index="2" unique_id=740754062]
 text = "Health"
@@ -101,6 +101,7 @@ text = "Health"
 [node name="Agility" parent="VBoxContainer/HBoxContainer" unique_id=711582382 instance=ExtResource("9_1sk5c")]
 layout_mode = 2
 stat = 1
+min_level = 0
 
 [node name="RichTextLabel" parent="VBoxContainer/HBoxContainer/Agility" index="2" unique_id=740754062]
 text = "Agility"
@@ -113,6 +114,7 @@ custom_minimum_size = Vector2(14.365, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 stat = 3
+min_level = 0
 
 [node name="RichTextLabel" parent="VBoxContainer/HBoxContainer2/Power" index="2" unique_id=740754062]
 text = "Power"
@@ -120,9 +122,21 @@ text = "Power"
 [node name="Speed" parent="VBoxContainer/HBoxContainer2" unique_id=744739923 instance=ExtResource("9_1sk5c")]
 layout_mode = 2
 stat = 2
+min_level = 0
 
 [node name="RichTextLabel" parent="VBoxContainer/HBoxContainer2/Speed" index="2" unique_id=740754062]
 text = "Speed"
+
+[node name="StatsDisplay" type="RichTextLabel" parent="." unique_id=549270133]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 156.0
+offset_right = 318.0
+offset_bottom = 178.0
+theme = ExtResource("1_h71pi")
+theme_override_font_sizes/normal_font_size = 10
+autowrap_mode = 0
+horizontal_alignment = 2
 
 [editable path="VBoxContainer/HBoxContainer/Health"]
 [editable path="VBoxContainer/HBoxContainer/Agility"]

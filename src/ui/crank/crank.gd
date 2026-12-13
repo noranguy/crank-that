@@ -2,7 +2,7 @@ class_name Crank
 extends Control
 
 signal level_changed(new_level: int)
-
+signal level_rejected
 enum Stat { HEALTH, AGILITY, POWER, SPEED }
 
 const TICS_PATH := "res://assets/ui/crank/%d.png"
@@ -10,8 +10,9 @@ const MAX := 11
 const PALETTE: ColorPalette = preload("res://assets/tres/ui/crank.tres")
 
 static var _textures: Array[Texture2D] = []
-
+var cap := MAX
 @export var stat: Stat = Stat.HEALTH: set = set_stat
+@export var min_level: int = 1
 @export_range(0, 11) var level: int = 0: set = set_level
 
 @onready var tics = $Tics
@@ -33,8 +34,10 @@ func set_stat(value: Stat) -> void:
 		_apply_color()
 
 func set_level(value: int) -> void:
-	var new_level := clampi(value, 0, MAX)
+	var new_level := clampi(value, min_level, cap)
 	if new_level == level:
+		if value != level:
+			level_rejected.emit()
 		return
 	level = new_level
 	if is_node_ready():
