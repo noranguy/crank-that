@@ -26,9 +26,12 @@ var dash_direction := Vector2.ZERO
 var invincible_timer := 0.0
 
 var max_health = 11
-@export var health = 5
-
+var health = 5
+var power = 0
+var agility := DASH_COOLDOWN
+var speed := SPEED
 func _ready():
+	_apply_stats()
 	update_health_display()
 	anim.play("RESET")
 	
@@ -59,7 +62,7 @@ func _state_run():
 		return
 
 	_update_facing(dir)
-	velocity = dir * SPEED
+	velocity = dir * speed
 	anim.play("run/" + facing)
 	if not sfx_walk.playing:
 		sfx_walk.play()
@@ -69,7 +72,7 @@ func _state_dash(delta: float):
 	dash_timer -= delta
 	if dash_timer <= 0.0:
 		_set_dash_collision(false)
-		dash_cooldown_timer = DASH_COOLDOWN
+		dash_cooldown_timer = agility
 		_change_state(STATE.RUN if _get_move_input() != Vector2.ZERO else STATE.IDLE)
 # ---------- Helpers ----------
 func _set_dash_collision(dashing: bool):
@@ -122,3 +125,8 @@ func _check_enemy_contact():
 	if hurtbox.has_overlapping_bodies():
 		take_damage()
 		invincible_timer = INVINCIBLE_TIME
+func _apply_stats() -> void:
+	health = max(1, RunStats.health)
+	speed = SPEED * (1.0 + RunStats.speed * 0.05)
+	agility = DASH_COOLDOWN * (1.0 - RunStats.agility * 0.05)  # -5% per level
+	power = RunStats.power

@@ -10,6 +10,15 @@ script = ExtResource("1_44u3c")
 [node name="Crank" parent="." unique_id=299959762 instance=ExtResource("4_mcpds")]
 level = 5
 
+[node name="RichTextLabel" parent="Crank" index="2" unique_id=740754062]
+visible = false
+
+[node name="Plus" parent="Crank" index="3" unique_id=1500692684]
+visible = false
+
+[node name="Minus" parent="Crank" index="4" unique_id=964913401]
+visible = false
+
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=585617265]
 offset_left = -14.0
 offset_top = -24.0
@@ -22,3 +31,5 @@ theme_override_constants/line_separation = -5
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/normal_font_size = 12
 text = "HEALTH"
+
+[editable path="Crank"]

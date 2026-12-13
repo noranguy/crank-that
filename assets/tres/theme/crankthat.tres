@@ -1,6 +1,5 @@
 [gd_resource type="Theme" format=3 uid="uid://dumly6comv6g3"]
 
-[ext_resource type="StyleBox" uid="uid://kfdsgfcpw75c" path="res://assets/tres/theme/new_style_box_flat_menu.tres" id="1_v4fuc"]
 [ext_resource type="FontFile" uid="uid://b3q08lad6f87" path="res://assets/tres/theme/font/MidnightLetters-Regular.otf" id="2_18fgo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18fgo"]
@@ -12,6 +11,8 @@ bg_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kl5c4"]
 bg_color = Color(0.47843137, 0.09411765, 0.07058824, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ji22m"]
+
 [resource]
 default_font = ExtResource("2_18fgo")
 default_font_size = 12
@@ -19,7 +20,7 @@ Button/colors/font_hover_color = Color(0.47843137, 0.09411765, 0.07058824, 1)
 Button/styles/hover = SubResource("StyleBoxFlat_18fgo")
 Button/styles/normal = SubResource("StyleBoxFlat_h71pi")
 Button/styles/pressed = SubResource("StyleBoxFlat_kl5c4")
-PanelContainer/styles/panel = ExtResource("1_v4fuc")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_ji22m")
 RichTextLabel/colors/default_color = Color(0.47843137, 0.09411765, 0.07058824, 1)
 RichTextLabel/colors/font_outline_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
 RichTextLableTitle/base_type = &"RichTextLabel"

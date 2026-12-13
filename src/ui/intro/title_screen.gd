@@ -6,6 +6,10 @@ extends Control
 @onready var sfx = $SFX
 @onready var clickSFX = $Click
 
+@onready var health = $VBoxContainer/HBoxContainer/Health
+@onready var agility =$VBoxContainer/HBoxContainer/Agility
+@onready var power =$VBoxContainer/HBoxContainer2/Power
+@onready var speed =$VBoxContainer/HBoxContainer2/Speed
 @export var hover: AudioStream
 @export var confirm: AudioStream
 @export var click: AudioStream
@@ -31,6 +35,7 @@ func _play_click_sound() -> void:
 	await clickSFX.finished
 
 func _start() -> void:
+	RunStats.set_stats(health.level, agility.level, power.level, speed.level)	
 	if _busy:
 		return
 	_busy = true

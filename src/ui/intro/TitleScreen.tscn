@@ -8,6 +8,15 @@
 [ext_resource type="AudioStream" uid="uid://pbnfxnhnbymt" path="res://assets/audio/music/Crank_Amb.wav" id="5_dnh6g"]
 [ext_resource type="AudioStream" uid="uid://cm2r2l2klym80" path="res://assets/audio/sfx/ui/UI_Error.wav" id="6_5mnwq"]
 [ext_resource type="AudioStream" uid="uid://d0lmcmkbm11gn" path="res://assets/audio/sfx/ui/UI_Confirm.wav" id="6_58hjd"]
+[ext_resource type="Texture2D" uid="uid://d1xs2o5eg80u6" path="res://assets/ui/texture.png" id="7_qyiqk"]
+[ext_resource type="PackedScene" uid="uid://cue7157ra6is2" path="res://src/ui/crank/Crank.tscn" id="9_1sk5c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1sk5c"]
+texture = ExtResource("7_qyiqk")
+expand_margin_left = 55.0
+expand_margin_top = 17.0
+expand_margin_bottom = 70.0
+modulate_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
 
 [node name="TitleScreen" type="Control" unique_id=425419534]
 layout_mode = 3
@@ -30,6 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_1sk5c")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1546885139]
 layout_mode = 2
@@ -66,3 +76,55 @@ autoplay = true
 
 [node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=1974381748]
 stream = ExtResource("6_58hjd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1714150949]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 39.0
+offset_right = 226.5
+offset_bottom = 66.5
+scale = Vector2(2, 2)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1732059490]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Health" parent="VBoxContainer/HBoxContainer" unique_id=299959762 instance=ExtResource("9_1sk5c")]
+custom_minimum_size = Vector2(14.365, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+level = 5
+
+[node name="RichTextLabel" parent="VBoxContainer/HBoxContainer/Health" index="2" unique_id=740754062]
+text = "Health"
+
+[node name="Agility" parent="VBoxContainer/HBoxContainer" unique_id=711582382 instance=ExtResource("9_1sk5c")]
+layout_mode = 2
+stat = 1
+
+[node name="RichTextLabel" parent="VBoxContainer/HBoxContainer/Agility" index="2" unique_id=740754062]
+text = "Agility"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1043759998]
+layout_mode = 2
+
+[node name="Power" parent="VBoxContainer/HBoxContainer2" unique_id=1487195979 instance=ExtResource("9_1sk5c")]
+custom_minimum_size = Vector2(14.365, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+stat = 3
+
+[node name="RichTextLabel" parent="VBoxContainer/HBoxContainer2/Power" index="2" unique_id=740754062]
+text = "Power"
+
+[node name="Speed" parent="VBoxContainer/HBoxContainer2" unique_id=744739923 instance=ExtResource("9_1sk5c")]
+layout_mode = 2
+stat = 2
+
+[node name="RichTextLabel" parent="VBoxContainer/HBoxContainer2/Speed" index="2" unique_id=740754062]
+text = "Speed"
+
+[editable path="VBoxContainer/HBoxContainer/Health"]
+[editable path="VBoxContainer/HBoxContainer/Agility"]
+[editable path="VBoxContainer/HBoxContainer2/Power"]
+[editable path="VBoxContainer/HBoxContainer2/Speed"]

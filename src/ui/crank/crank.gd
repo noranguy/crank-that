@@ -3,7 +3,7 @@ extends Control
 
 signal level_changed(new_level: int)
 
-enum Stat { HEALTH, SPEED, DAMAGE }
+enum Stat { HEALTH, AGILITY, POWER, SPEED }
 
 const TICS_PATH := "res://assets/ui/crank/%d.png"
 const MAX := 11
@@ -15,8 +15,12 @@ static var _textures: Array[Texture2D] = []
 @export_range(0, 11) var level: int = 0: set = set_level
 
 @onready var tics = $Tics
+@onready var plus = $Plus
+@onready var minus = $Minus
 
 func _ready() -> void:
+	plus.pressed.connect(_add)
+	minus.pressed.connect(_sub)
 	if _textures.is_empty():
 		for i in range(MAX + 1):
 			_textures.append(load(TICS_PATH % i) as Texture2D)
@@ -43,3 +47,8 @@ func _apply_color() -> void:
 
 func _refresh() -> void:
 	tics.texture = _textures[level]
+func _add() -> void:
+	level += 1
+func _sub() -> void:
+	level -= 1
+	
