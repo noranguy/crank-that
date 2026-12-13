@@ -14,9 +14,9 @@
 script = ExtResource("1_5fl30")
 
 [node name="Health" parent="." unique_id=1082755040 instance=ExtResource("3_5fl30")]
-offset = Vector2(18.895, 160.135)
+offset = Vector2(33.205, 161.725)
 scale = Vector2(2, 2)
-transform = Transform2D(2, 0, 0, 2, 18.895, 160.135)
+transform = Transform2D(2, 0, 0, 2, 33.205, 161.725)
 
 [node name="Player" parent="." unique_id=1819890452 instance=ExtResource("2_tif62")]
 z_index = 10

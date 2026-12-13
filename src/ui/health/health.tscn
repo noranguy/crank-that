@@ -1,22 +1,24 @@
 [gd_scene format=3 uid="uid://b0w7s0kqx32kp"]
 
 [ext_resource type="Script" uid="uid://dig7cxe30nme" path="res://src/ui/health/health.gd" id="1_44u3c"]
-[ext_resource type="Texture2D" uid="uid://c8rxh58yggs1q" path="res://assets/ui/crank/0.png" id="1_fookc"]
 [ext_resource type="PackedScene" uid="uid://cue7157ra6is2" path="res://src/ui/crank/Crank.tscn" id="4_mcpds"]
-[ext_resource type="Texture2D" uid="uid://dl2tsnryf6t0g" path="res://assets/ui/crank/background.png" id="13_ewwnl"]
+[ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="5_ljlc2"]
 
 [node name="Health" type="CanvasLayer" unique_id=1082755040]
 script = ExtResource("1_44u3c")
 
-[node name="Tics" type="Sprite2D" parent="." unique_id=8435952]
-visible = false
-z_index = 1
-texture = ExtResource("1_fookc")
-
-[node name="Background" type="Sprite2D" parent="." unique_id=221483789]
-visible = false
-texture_filter = 1
-texture = ExtResource("13_ewwnl")
-
 [node name="Crank" parent="." unique_id=299959762 instance=ExtResource("4_mcpds")]
 level = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=585617265]
+offset_left = -14.0
+offset_top = -24.0
+offset_right = -4.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+theme = ExtResource("5_ljlc2")
+theme_override_colors/font_outline_color = Color(0.07058824, 0.07450981, 0.078431375, 1)
+theme_override_constants/line_separation = -5
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/normal_font_size = 12
+text = "HEALTH"
