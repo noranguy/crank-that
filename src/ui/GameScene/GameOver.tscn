@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="1_1mdvh"]
 [ext_resource type="Script" uid="uid://cujj40fj5nhbc" path="res://src/ui/GameScene/game_over.gd" id="2_2mknv"]
+[ext_resource type="AudioStream" uid="uid://5d44l61b0o80" path="res://assets/audio/sfx/mechanic/Game_Over.wav" id="4_2mknv"]
 [ext_resource type="PackedScene" uid="uid://ccikivndtlqvw" path="res://src/ui/intro/start.tscn" id="6_kuqog"]
-[ext_resource type="AudioStream" uid="uid://pbnfxnhnbymt" path="res://assets/audio/music/Crank_Amb.wav" id="7_ljx41"]
 
 [node name="GameOver" type="Control" unique_id=1214338452]
 layout_mode = 3
@@ -51,7 +51,7 @@ text = "Quit
 "
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=736831513]
-stream = ExtResource("7_ljx41")
+stream = ExtResource("4_2mknv")
 autoplay = true
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=1572348137]
