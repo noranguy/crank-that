@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://bil7w7ruvxr1x"]
 
 [ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="1_h71pi"]
+[ext_resource type="Script" uid="uid://ctk3f8n3v6lvo" path="res://src/ui/intro/title_screen.gd" id="2_58hjd"]
 [ext_resource type="PackedScene" uid="uid://ccikivndtlqvw" path="res://src/ui/intro/start.tscn" id="2_etalv"]
+[ext_resource type="AudioStream" uid="uid://77bna7hh6of2" path="res://assets/audio/sfx/ui/UI_Hover.wav" id="3_3hwb3"]
+[ext_resource type="AudioStream" uid="uid://btlsw8tjw3a7k" path="res://assets/audio/sfx/ui/UI_Click.wav" id="4_5mnwq"]
+[ext_resource type="AudioStream" uid="uid://pbnfxnhnbymt" path="res://assets/audio/music/Crank_Amb.wav" id="5_dnh6g"]
+[ext_resource type="AudioStream" uid="uid://cm2r2l2klym80" path="res://assets/audio/sfx/ui/UI_Error.wav" id="6_5mnwq"]
+[ext_resource type="AudioStream" uid="uid://d0lmcmkbm11gn" path="res://assets/audio/sfx/ui/UI_Confirm.wav" id="6_58hjd"]
 
 [node name="TitleScreen" type="Control" unique_id=425419534]
 layout_mode = 3
@@ -11,6 +17,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_h71pi")
+script = ExtResource("2_58hjd")
+hover = ExtResource("3_3hwb3")
+confirm = ExtResource("6_58hjd")
+click = ExtResource("4_5mnwq")
+error = ExtResource("6_5mnwq")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1574119988]
 layout_mode = 1
@@ -46,3 +57,12 @@ size_flags_horizontal = 0
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1922256186]
+stream = ExtResource("5_dnh6g")
+autoplay = true
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=587849319]
+
+[node name="Click" type="AudioStreamPlayer2D" parent="." unique_id=1974381748]
+stream = ExtResource("6_58hjd")

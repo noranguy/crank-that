@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="crank-that"
-run/main_scene="uid://labuxfhliygv"
+run/main_scene="uid://bil7w7ruvxr1x"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
