@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bdi4547jc128s"]
+
+[ext_resource type="Script" uid="uid://cjtoh6rwv0txd" path="res://src/gameplay/interactables/weapon/bullet.gd" id="1_vktgx"]
+[ext_resource type="Texture2D" uid="uid://ce6r0d4g2ah0e" path="res://assets/sprites/weapons/bullet.png" id="2_1hubp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sn8xv"]
+size = Vector2(14, 6)
+
+[node name="Bullet" type="Area2D" unique_id=1435106901]
+collision_mask = 6
+script = ExtResource("1_vktgx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1719466271]
+texture = ExtResource("2_1hubp")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=306907690]
+rect = Rect2(-53, -51, 106, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=323660109]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_sn8xv")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -8,7 +8,7 @@ enum STATE {IDLE, RUN, DASH}
 @onready var fx = $FX
 @onready var sfx_walk = $SFX/Walk
 @onready var sfx_dodge = $SFX/Dodge
-
+@onready var weapon = $Weapon
 
 const SPEED = 300.0
 const DASH_SPEED = 500.0
@@ -100,7 +100,13 @@ func _get_move_input() -> Vector2:
 
 func _update_facing(dir: Vector2):
 	if dir.x != 0:
-		facing = "right" if dir.x > 0 else "left"
+		if dir.x >0:
+			facing = "right"
+			weapon.position = Vector2(20,0)
+
+		else:
+			facing = "left"
+			weapon.position = Vector2(-20,0)
 	elif dir.y != 0:
 		facing = "down" if dir.y > 0 else "up"
 func _facing_to_vector() -> Vector2:

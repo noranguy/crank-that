@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://dc1d0iiimgo35" path="res://assets/shaders/hitflash.gdshader" id="1_lwpyw"]
 
 [resource]
+resource_local_to_scene = true
 shader = ExtResource("1_lwpyw")
 shader_parameter/hit_flash_color = Color(1, 0, 0, 1)
-shader_parameter/hit_flash_on = true
+shader_parameter/hit_flash_on = false

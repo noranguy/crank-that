@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dejeiv6bdy604" path="res://assets/animations/player/idle/robot_hero_idle_side_right_sheet_256x64.png" id="3_yfsif"]
 [ext_resource type="Texture2D" uid="uid://c75nqenl3eolw" path="res://assets/animations/player/walk/robot_hero_walk_all_sheet_512x256.png" id="5_wa5q6"]
 [ext_resource type="Shape2D" uid="uid://fouxd7l44ltr" path="res://assets/tres/player/collision.tres" id="7_eqbko"]
+[ext_resource type="PackedScene" uid="uid://fpuf18n16ko2" path="res://src/gameplay/interactables/weapon/Weapon.tscn" id="11_2s24v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vgqeu"]
 resource_local_to_scene = true
@@ -1253,3 +1254,6 @@ bus = &"SFX"
 [node name="Dodge" type="AudioStreamPlayer2D" parent="SFX" unique_id=306576160]
 stream = ExtResource("3_2s24v")
 bus = &"Dodge"
+
+[node name="Weapon" parent="." unique_id=1016184671 instance=ExtResource("11_2s24v")]
+position = Vector2(17, 1)

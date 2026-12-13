@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2d2rboy5eqpy" path="res://src/core/main/main.gd" id="1_5fl30"]
 [ext_resource type="PackedScene" uid="uid://ci5se2ff7f3gw" path="res://src/gameplay/player/Player.tscn" id="2_tif62"]
-[ext_resource type="PackedScene" uid="uid://b0w7s0kqx32kp" path="res://src/ui/health/health.tscn" id="3_5fl30"]
+[ext_resource type="PackedScene" uid="uid://b0w7s0kqx32kp" path="res://src/ui/health/HUD.tscn" id="3_5fl30"]
 [ext_resource type="PackedScene" uid="uid://pmu3ogartomq" path="res://src/gameplay/dungeon/Dungeon.tscn" id="4_5fl30"]
 [ext_resource type="PackedScene" uid="uid://cbg6ll2lbl5b6" path="res://src/gameplay/entities/enemies/sword/Sword.tscn" id="5_yfg2f"]
 [ext_resource type="Script" uid="uid://c2insgnjctigt" path="res://src/core/autoload/enemy_spawner.gd" id="6_ijhwt"]
@@ -13,7 +13,7 @@
 [node name="Main" type="Node2D" unique_id=476607068]
 script = ExtResource("1_5fl30")
 
-[node name="Health" parent="." unique_id=1082755040 instance=ExtResource("3_5fl30")]
+[node name="HUD" parent="." unique_id=1082755040 instance=ExtResource("3_5fl30")]
 offset = Vector2(33.205, 161.725)
 scale = Vector2(2, 2)
 transform = Transform2D(2, 0, 0, 2, 33.205, 161.725)

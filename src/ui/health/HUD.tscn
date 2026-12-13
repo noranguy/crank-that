@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://b0w7s0kqx32kp"]
 
-[ext_resource type="Script" uid="uid://dig7cxe30nme" path="res://src/ui/health/health.gd" id="1_44u3c"]
+[ext_resource type="Script" uid="uid://dig7cxe30nme" path="res://src/ui/health/hud.gd" id="1_2uyxx"]
 [ext_resource type="PackedScene" uid="uid://cue7157ra6is2" path="res://src/ui/crank/Crank.tscn" id="4_mcpds"]
 [ext_resource type="Theme" uid="uid://dumly6comv6g3" path="res://assets/tres/theme/crankthat.tres" id="5_ljlc2"]
 
-[node name="Health" type="CanvasLayer" unique_id=1082755040]
-script = ExtResource("1_44u3c")
+[node name="HUD" type="CanvasLayer" unique_id=1082755040]
+script = ExtResource("1_2uyxx")
 
 [node name="Crank" parent="." unique_id=299959762 instance=ExtResource("4_mcpds")]
+min_level = 0
 level = 5
 
 [node name="RichTextLabel" parent="Crank" index="2" unique_id=740754062]

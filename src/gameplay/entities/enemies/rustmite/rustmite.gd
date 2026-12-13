@@ -1,14 +1,15 @@
 extends CharacterBody2D
 # crank to 11, it gets faster and bigger explosion
-enum EnemyState {IDLE, PATROL, CHASE, FUSE, DEAD}
+enum EnemyState {IDLE, PATROL, CHASE, FUSE, DEAD, EXPLODE}
 var state: EnemyState = EnemyState.IDLE
 
 @onready var anim = $AnimationPlayer
 @onready var player = get_tree().get_first_node_in_group("Player")
 @onready var detection = $Detection
+@onready var hitflah = $hitflash
 @onready var fx = $fx
 
-@export var health = 3
+@export var health = 1
 @export var speed : float = 75.0
 @export var wander_speed : float = 35.0
 
@@ -37,7 +38,8 @@ func _physics_process(delta: float) -> void:
 		EnemyState.PATROL: handle_patrol(delta)
 		EnemyState.CHASE: handle_chase(delta)
 		EnemyState.FUSE: handle_fuse(delta)
-		EnemyState.DEAD: pass
+		EnemyState.DEAD: handle_death(delta)
+		EnemyState.EXPLODE: pass
 
 # states
 func handle_idle(delta:float) ->void:
@@ -80,6 +82,8 @@ func handle_fuse(delta: float) -> void:
 	if explosion_timer <= 0.0:
 		explode()
 
+func handle_death(_delta: float) -> void:
+	queue_free()
 # helpers
 
 func _pick_wander_direction() -> void:
@@ -106,7 +110,7 @@ func _start_fuse() -> void:
 	fx.play("detected")
 
 func explode() -> void:
-	state = EnemyState.DEAD
+	state = EnemyState.EXPLODE
 	velocity = Vector2.ZERO
 	if _player_in_range():
 		player.take_damage()
@@ -114,7 +118,11 @@ func explode() -> void:
 		anim.play("explode")
 		await anim.animation_finished
 	queue_free()
-
+func take_damage(damage: int) -> void:
+	hitflah.play("hitflash")
+	health -= damage
+	if health <= 0:
+		state = EnemyState.DEAD
 func activate() -> void:
 	state = EnemyState.PATROL
 

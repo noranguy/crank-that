@@ -12,7 +12,7 @@ func _ready() -> void:
 	enemies.append(RUSTMITE_SCENE)
 func spawn_all() -> void:
 	for room in dungeon.get_rooms_of_type(Dungeon.RoomType.COMBAT):
-		#spawn_enemies_in_room(room, randi_range(1, 2), TYPE.SWORD)
+		spawn_enemies_in_room(room, randi_range(1, 2), TYPE.SWORD)
 		spawn_enemies_in_room(room, randi_range(1, 3), TYPE.RUSTMITE)
 func spawn_enemies_in_room(room: Vector2i, number: int, type: TYPE ) -> void:
 	var rect := dungeon.get_room_global_rect(room)

@@ -1,38 +1,51 @@
 extends CharacterBody2D
 
-enum EnemyState {IDLE, CHASE, ATTACK, HIT, DEAD}
+enum EnemyState {IDLE, CHASE,DEAD}
 var state: EnemyState = EnemyState.IDLE
 @onready var anim = $AnimationPlayer
+@onready var hitflash = $hitflash
+
 @onready var player = get_tree().get_first_node_in_group("Player")
 @export var health = 3
 @export var speed : float = 75.0
-var facing := "right"
+var dir := Vector2.ZERO
+var facing := "down"
+const DIRECTIONS = {
+	Vector2.UP: "up", Vector2.DOWN: "down",
+	Vector2.LEFT: "left", Vector2.RIGHT: "right"
+}
 func _ready() -> void:
-	anim.play("idle/right")
+	anim.play("idle/down")
 
 func _physics_process(delta: float) -> void:
 	match state:
-		EnemyState.IDLE: handle_idle(delta)
+		EnemyState.IDLE: pass
 		EnemyState.CHASE: handle_chase(delta)
-		EnemyState.ATTACK: handle_attack(delta)
-		EnemyState.HIT: handle_hit(delta)
 		EnemyState.DEAD: handle_dead(delta)
 
-func handle_idle(delta:float) -> void:
-	pass
+
 func handle_chase(delta:float) -> void:
-	var direction = (player.position - position).normalized();
-	velocity = direction * speed
-	if direction.x > 0:
-		anim.play("run/left")
-	else:
-		anim.play("run/right")
+	dir = (player.global_position - global_position).normalized()
+	velocity = dir * speed
+	_play_move_anim()
 	move_and_slide()
-func handle_attack(delta:float) -> void:
-	pass
-func handle_hit(delta:float) -> void:
-	pass
+
 func handle_dead(delta:float) -> void:
-	pass
+	queue_free()
+func _play_move_anim() -> void:
+	if dir == Vector2.ZERO:
+		velocity = Vector2.ZERO
+		anim.play("idle/" + facing)
+		return
+	if abs(dir.x) > abs(dir.y):
+		facing = "right" if dir.x > 0 else "left"
+	else:
+		facing = "down" if dir.y > 0 else "up"
+	anim.play("attack/" + facing)
 func activate() ->void:
 	state = EnemyState.CHASE
+func take_damage(damage: int) -> void:
+	health -= damage
+	hitflash.play("hitflash")
+	if health <= 0:
+		state = EnemyState.DEAD

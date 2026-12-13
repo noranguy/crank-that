@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cbg6ll2lbl5b6"]
 
+[ext_resource type="Material" uid="uid://daa381l8oof8t" path="res://assets/shaders/hitflash.tres" id="1_txywb"]
 [ext_resource type="Script" uid="uid://ds8qectupa056" path="res://src/gameplay/entities/enemies/rustmite/rustmite.gd" id="1_vao4h"]
 [ext_resource type="Shader" uid="uid://dc1d0iiimgo35" path="res://assets/shaders/hitflash.gdshader" id="2_1chia"]
 [ext_resource type="Texture2D" uid="uid://fcojs5aq0hh4" path="res://assets/animations/enemy/rustmite/idle/rustmite_idle_all_sheet_512x256.png" id="2_caaml"]
@@ -756,11 +757,48 @@ _data = {
 &"detected": SubResource("Animation_xhfh1")
 }
 
+[sub_resource type="Animation" id="Animation_0ilcq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_mtqit"]
+resource_name = "hitflash"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/hit_flash_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_utvyk"]
+_data = {
+&"RESET": SubResource("Animation_0ilcq"),
+&"hitflash": SubResource("Animation_mtqit")
+}
+
 [node name="Rustmite" type="CharacterBody2D" unique_id=264993168 groups=["Enemy"]]
+material = ExtResource("1_txywb")
 collision_layer = 2
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_vao4h")
-health = 1
 speed = 25.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1872932951]
@@ -782,12 +820,15 @@ libraries/run = SubResource("AnimationLibrary_xhfh1")
 [node name="Detection" type="Area2D" parent="." unique_id=1908154111 groups=["Enemy"]]
 collision_layer = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=790445082]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=790445082 groups=["Enemy"]]
 position = Vector2(0, 5)
 scale = Vector2(3.3, 3.3)
 shape = SubResource("RectangleShape2D_sn8xv")
 
-[node name="fx" type="AnimationPlayer" parent="." unique_id=1862439793]
+[node name="fx" type="AnimationPlayer" parent="." unique_id=1862439793 groups=["Enemy"]]
 libraries/ = SubResource("AnimationLibrary_ingyj")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=753990971]
+
+[node name="hitflash" type="AnimationPlayer" parent="." unique_id=1153394442]
+libraries/ = SubResource("AnimationLibrary_utvyk")

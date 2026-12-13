@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://fpuf18n16ko2"]
+
+[ext_resource type="Script" uid="uid://s0yfntaoduf3" path="res://src/gameplay/interactables/weapon/weapon.gd" id="1_65yk5"]
+[ext_resource type="Texture2D" uid="uid://de2dop6k3x3al" path="res://assets/sprites/weapons/sawed off shotgun.png" id="2_65yk5"]
+[ext_resource type="AudioStream" uid="uid://okyhu54x4uot" path="res://assets/audio/sfx/player/Player_Ranged_02.wav" id="3_uqmn0"]
+
+[node name="Weapon" type="Node2D" unique_id=1016184671]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_65yk5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2006351153]
+position = Vector2(5, -2)
+texture = ExtResource("2_65yk5")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1271260961]
+position = Vector2(409.99997, -39.999996)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1730041109]
+stream = ExtResource("3_uqmn0")
