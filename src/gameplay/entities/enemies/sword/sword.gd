@@ -4,10 +4,9 @@ enum EnemyState {IDLE, CHASE,DEAD}
 var state: EnemyState = EnemyState.IDLE
 @onready var anim = $AnimationPlayer
 @onready var hitflash = $hitflash
-
 @onready var player = get_tree().get_first_node_in_group("Player")
 @export var health = 3
-@export var speed : float = 75.0
+@export var speed : float = 100.0
 var dir := Vector2.ZERO
 var facing := "down"
 const DIRECTIONS = {
@@ -16,6 +15,7 @@ const DIRECTIONS = {
 }
 func _ready() -> void:
 	anim.play("idle/down")
+	hitflash.play("RESET")
 
 func _physics_process(delta: float) -> void:
 	match state:

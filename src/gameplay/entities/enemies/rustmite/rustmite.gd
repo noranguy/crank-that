@@ -4,6 +4,7 @@ enum EnemyState {IDLE, PATROL, CHASE, FUSE, DEAD, EXPLODE}
 var state: EnemyState = EnemyState.IDLE
 
 @onready var anim = $AnimationPlayer
+@onready var sfx = $sfx
 @onready var player = get_tree().get_first_node_in_group("Player")
 @onready var detection = $Detection
 @onready var hitflah = $hitflash
@@ -107,6 +108,7 @@ func _play_move_anim() -> void:
 func _start_fuse() -> void:
 	explosion_timer = EXPLOSION_TIME
 	state = EnemyState.FUSE
+	sfx.play()
 	fx.play("detected")
 
 func explode() -> void:

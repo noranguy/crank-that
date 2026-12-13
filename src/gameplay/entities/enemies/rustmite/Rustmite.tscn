@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://fcojs5aq0hh4" path="res://assets/animations/enemy/rustmite/idle/rustmite_idle_all_sheet_512x256.png" id="2_caaml"]
 [ext_resource type="Texture2D" uid="uid://dm0uqgijoqqgc" path="res://assets/animations/enemy/rustmite/fire-explosion.png" id="3_ovj3u"]
 [ext_resource type="Texture2D" uid="uid://dyfmewh7kp0ws" path="res://assets/animations/enemy/rustmite/walk/rustmite_walk_all_sheet_512x256.png" id="4_1chia"]
+[ext_resource type="AudioStream" uid="uid://b2inijg745q8l" path="res://assets/audio/sfx/enemy/Enemy_Crank.wav" id="7_xhfh1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ikhwa"]
 
@@ -828,7 +829,8 @@ shape = SubResource("RectangleShape2D_sn8xv")
 [node name="fx" type="AnimationPlayer" parent="." unique_id=1862439793 groups=["Enemy"]]
 libraries/ = SubResource("AnimationLibrary_ingyj")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=753990971]
+[node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=753990971]
+stream = ExtResource("7_xhfh1")
 
 [node name="hitflash" type="AnimationPlayer" parent="." unique_id=1153394442]
 libraries/ = SubResource("AnimationLibrary_utvyk")

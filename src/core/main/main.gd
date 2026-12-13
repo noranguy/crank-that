@@ -1,7 +1,6 @@
 extends Node
 
 @onready var player = $Player
-@onready var sword = $Sword
 @onready var HUD = $HUD
 @onready var dungeon = $Dungeon 
 @onready var enemy_spawner = $EnemySpawner

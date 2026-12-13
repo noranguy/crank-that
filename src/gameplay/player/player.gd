@@ -8,6 +8,7 @@ enum STATE {IDLE, RUN, DASH}
 @onready var fx = $FX
 @onready var sfx_walk = $SFX/Walk
 @onready var sfx_dodge = $SFX/Dodge
+@onready var sfx_damage = $SFX/Damage
 @onready var weapon = $Weapon
 
 const SPEED = 300.0
@@ -119,7 +120,8 @@ func _facing_to_vector() -> Vector2:
 # Health and damage
 func take_damage():
 	if health >0:
-		health -= 1;
+		health -= 1
+		sfx_damage.play()
 		fx.play("hitflash")
 		update_health_display()
 func update_health_display():
